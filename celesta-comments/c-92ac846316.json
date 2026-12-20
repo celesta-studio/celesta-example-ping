@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "c-92ac846316",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s2",
+    "from": 833,
+    "point": {
+      "x": 0.364,
+      "y": 0.161
+    }
+  },
+  "lastSeen": {
+    "frame": 1069,
+    "chapterName": "Q. そもそも ping って？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:21:23Z",
+  "body": "文字がカーソルが瞬く毎にずれる",
+  "resolved": {
+    "by": "MOCHIZUKI Kanon",
+    "at": "2026-12-20T18:36:18Z"
+  },
+  "replies": [
+    {
+      "id": "r-40f372d72b",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:38:22Z",
+      "body": "S2 の RFC 792 検索欄も TerminalCursorLine へ置き換え、カーソル点滅時に文字位置が一切動かないように修正しました。"
+    }
+  ]
+}

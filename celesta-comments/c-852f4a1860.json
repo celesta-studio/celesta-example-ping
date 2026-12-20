@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "c-852f4a1860",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s3",
+    "from": 235
+  },
+  "lastSeen": {
+    "frame": 1390,
+    "chapterName": "Q. 誰が作った？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:22:27Z",
+  "body": "コードと上のやつは順番を入れ替えたい。上のパネルを出して、解説を進め、コードをアップ、入力の様子をながす。",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T18:38:22Z"
+  },
+  "replies": [
+    {
+      "id": "r-04863637eb",
+      "author": "MOCHIZUKI Kanon",
+      "createdAt": "2026-12-20T18:36:07Z",
+      "body": "プログラムは easeInOutExpo でなが得るようにしよう"
+    },
+    {
+      "id": "r-8df2b2ddff",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:38:22Z",
+      "body": "S3 の進行順を見直し、マイク・ミュース（1983.12）→ ミルズ＆Fuzzball パネル（1983.07）の解説を終えてから C 擬似コードを表示し、カメラで寄りながら1文字ずつ入力が進む演出に変更しました。"
+    }
+  ]
+}

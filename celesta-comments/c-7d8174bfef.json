@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "c-7d8174bfef",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s4",
+    "from": 189
+  },
+  "lastSeen": {
+    "frame": 2186,
+    "chapterName": "Q. 名前の由来は？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:23:15Z",
+  "body": "BGM のダッキングはソナー音のとき以外は不要",
+  "replies": [
+    {
+      "id": "r-3ff2c9a464",
+      "author": "MOCHIZUKI Kanon",
+      "createdAt": "2026-12-20T18:37:20Z",
+      "body": "ソナーがなっている間だけダッキングしたい"
+    },
+    {
+      "id": "r-b5eeeec096",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:38:22Z",
+      "body": "BGM（Aha!.mp3）の常時ボイスダッキングを解除し、通常時は一定音量（0.22）で再生しつつ、S4 ソナー音の瞬間だけ穏やかに音量を下げる（0.08、無音にしない）設定に変更しました。"
+    }
+  ]
+}

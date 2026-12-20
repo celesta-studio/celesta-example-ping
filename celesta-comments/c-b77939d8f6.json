@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "c-b77939d8f6",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s1",
+    "from": 117
+  },
+  "lastSeen": {
+    "frame": 117,
+    "chapterName": "掴み：ping は略語？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:19:45Z",
+  "body": "会話について、",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T18:38:22Z"
+  },
+  "replies": [
+    {
+      "id": "r-c5abc2e900",
+      "author": "MOCHIZUKI Kanon",
+      "createdAt": "2026-12-20T18:20:04Z",
+      "body": "ずんだもん： x1.25 / めたん： x1.1 で早めてみて"
+    },
+    {
+      "id": "r-58fb2c6afd",
+      "author": "MOCHIZUKI Kanon",
+      "createdAt": "2026-12-20T18:33:51Z",
+      "body": "さらにずんだもん： x1.1 / めたん x1.25 ではやめてみて"
+    },
+    {
+      "id": "r-02f6261585",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:38:22Z",
+      "body": "VOICEVOX の話速をずんだもん x1.25、四国めたん x1.1 に変更して再合成しました（全編 157.4 秒）。"
+    }
+  ]
+}

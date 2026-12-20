@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "c-38eac0ac88",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s7",
+    "from": 974,
+    "point": {
+      "x": 0.342,
+      "y": 0.166
+    }
+  },
+  "lastSeen": {
+    "frame": 4855,
+    "chapterName": "締め：本当にソナーになった ping"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:26:36Z",
+  "body": "カーソルの旅にずれてる",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T18:38:22Z"
+  },
+  "replies": [
+    {
+      "id": "r-d6dd3b40b4",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:38:22Z",
+      "body": "S7 締めの端末プロンプトも TerminalCursorLine へ置き換え、カーソル点滅時のズレを解消しました。"
+    }
+  ]
+}

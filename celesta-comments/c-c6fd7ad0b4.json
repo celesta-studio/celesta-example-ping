@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "c-c6fd7ad0b4",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s7",
+    "from": 974
+  },
+  "lastSeen": {
+    "frame": 4855,
+    "chapterName": "締め：本当にソナーになった ping"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:26:48Z",
+  "body": "全体的にカメラワークの工夫が欲しい",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T18:38:22Z"
+  },
+  "replies": [
+    {
+      "id": "r-d9c63d9ec1",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:38:22Z",
+      "body": "全7シーンすべてに keyframes 駆動の <Camera> ワークを追加しました（S1 打ち消し線パンチイン、S2 パケット追従、S3 パネル→コード寄り、S4 標的→中心収束マッチカット、S5 左右カードパン、S6 動詞→チャット→Jargon File 寄り、S7 管理者追従→LAB B 故障箇所ズーム）。"
+    }
+  ]
+}

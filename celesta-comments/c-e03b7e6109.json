@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "c-e03b7e6109",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s5",
+    "from": 238,
+    "point": {
+      "x": 0.313,
+      "y": 0.261
+    }
+  },
+  "lastSeen": {
+    "frame": 2737,
+    "chapterName": "Q. じゃあ略語はウソ？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:24:35Z",
+  "body": "まーかーずれてる",
+  "resolved": {
+    "by": "MOCHIZUKI Kanon",
+    "at": "2026-12-20T18:37:29Z"
+  },
+  "replies": [
+    {
+      "id": "r-6632bc853a",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:38:22Z",
+      "body": "S5 の RFC 1208 引用行を anchorY=\"baseline\" の行単位に分割し、useTextMetrics の ascent/descent/width から蛍光ペン矩形と赤下線の位置・高さを厳密計算するように修正しました（S6 も同様に対応）。"
+    }
+  ]
+}

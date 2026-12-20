@@ -1,0 +1,37 @@
+/* Monospace font for 1983 terminal, RFC documents, and fanfold code listings. */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('IBMPlexMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('IBMPlexMono-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('IBMPlexMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+}
+
+/* Static Japanese Gothic weights (500 / 700 / 900) for crisp broadcast typography. */
+@font-face {
+  font-family: 'Noto Sans JP';
+  src: url('NotoSansJP-Medium.otf') format('opentype');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'Noto Sans JP';
+  src: url('NotoSansJP-Bold.otf') format('opentype');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'Noto Sans JP';
+  src: url('NotoSansJP-Black.otf') format('opentype');
+  font-weight: 900;
+}

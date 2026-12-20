@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "c-89a54f9d74",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s2",
+    "from": 589,
+    "point": {
+      "x": 0.109,
+      "y": 0.737
+    }
+  },
+  "lastSeen": {
+    "frame": 843,
+    "chapterName": "Q. そもそも ping って？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:13:02Z",
+  "body": "声で分かるので字幕のみで良い。字幕も工夫して。",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T18:38:22Z"
+  },
+  "replies": [
+    {
+      "id": "r-b8a250a570",
+      "author": "MOCHIZUKI Kanon",
+      "createdAt": "2026-12-20T18:19:29Z",
+      "body": "ref:  https://www.youtube.com/shorts/wHTc2slrnhI"
+    },
+    {
+      "id": "r-b8f0f264a9",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:38:22Z",
+      "body": "話者ネームプレートを廃止し、第1弾を参考にした自動計測（useTextMetrics）の切り抜きプラカード字幕に刷新しました。ずんだもん（付箋イエロー地×赤強調）・めたん（CRT ダーク地×アンバー強調）の色分け、重要語ハイライト、spring ポップ、VOICEVOX ポーズ同期に対応しています。"
+    }
+  ]
+}

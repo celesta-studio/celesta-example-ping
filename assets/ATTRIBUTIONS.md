@@ -1,0 +1,46 @@
+# Assets & Attributions
+
+このプロジェクトで使用している音声・音楽・フォント・参考資料のライセンスおよび出典一覧です。
+
+## BGM（背景音楽）
+
+| ファイル | タイトル | 制作・出典 | ライセンス / 備考 |
+| --- | --- | --- | --- |
+| `assets/Aha!.mp3` | Aha! | Suno v6-mini（シリーズ共通 BGM） | 投稿者所有の生成音源 |
+
+## 音声合成（ナレーション）
+
+| 話者 | キャラクター / スタイル | エンジン | クレジット表記（必須） |
+| --- | --- | --- | --- |
+| 解説（metan） | 四国めたん（ノーマル, styleId: 2） | VOICEVOX | `VOICEVOX:四国めたん` |
+| 聞き手（zunda） | ずんだもん（ノーマル, styleId: 3） | VOICEVOX | `VOICEVOX:ずんだもん` |
+
+- 音声ファイルは実行時にローカルの VOICEVOX Engine により `.celesta/voices/` へキャッシュ生成されます（Git 管理外）。
+- 利用規約: https://voicevox.hiroshiba.jp/term/
+
+## 効果音（SE）
+
+- `@celesta-plugin/score` によるプロシージャル合成音声（外部音源ファイル不使用、実行時に `.celesta/score/` へ生成）。
+
+## フォント
+
+| ファミリー | ファイル | 著作権者 | ライセンス | ライセンスファイル |
+| --- | --- | --- | --- | --- |
+| IBM Plex Mono | `fonts/IBMPlexMono-Regular.ttf`, `SemiBold.ttf`, `Bold.ttf` | Copyright © 2017 IBM Corp. | SIL Open Font License 1.1 | `fonts/IBMPlexMono-OFL.txt` |
+| Noto Sans JP (Noto Sans CJK JP) | `fonts/NotoSansJP-Medium.otf`, `Bold.otf`, `Black.otf` | Copyright 2014–2023 The Noto Project Authors (Google / Adobe) | SIL Open Font License 1.1 | `fonts/NotoSansJP-OFL.txt` |
+| Inter | `fonts/Inter-Regular.woff2` | Copyright 2020 The Inter Project Authors | SIL Open Font License 1.1 | `fonts/OFL.txt` |
+
+## 映像内グラフィック
+
+- 端末画面・2台のコンピュータ模式図・ミシン目付き連続用紙と C 擬似コード・円形ソナースコープ・オフィス平面図・チャット UI・RFC／記事の再組版カードはすべて Celesta のベクター／タイポグラフィプリミティブによる自作演出です（外部画像素材不使用、実際の ping ソースコード転載なし）。
+
+## 一次資料・参考資料（動画内引用・出典表記）
+
+1. Mike Muuss, *The Story of the PING Program* (US Army Research Laboratory)  
+   https://ftp.arl.army.mil/~mike/ping.html
+2. J. Postel, *RFC 792: Internet Control Message Protocol* (September 1981)  
+   https://www.rfc-editor.org/rfc/rfc792.txt
+3. O. Jacobsen, D. Lynch, *RFC 1208: A Glossary of Networking Terms* (March 1991)  
+   https://www.rfc-editor.org/rfc/rfc1208.txt
+4. *The Jargon File — “ping”*  
+   https://techfak.uni-bielefeld.de/~joern/jargon/ping.HTML

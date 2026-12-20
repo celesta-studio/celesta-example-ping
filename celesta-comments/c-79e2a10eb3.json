@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "c-79e2a10eb3",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s2",
+    "from": 499,
+    "point": {
+      "x": 0.83,
+      "y": 0.753
+    }
+  },
+  "lastSeen": {
+    "frame": 753,
+    "chapterName": "Q. そもそも ping って？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:09:52Z",
+  "body": "全体的に左に寄っているが、 Shorts のセーフエリア内に文字が載っているのならば、コンテンツが載る分については問題ない",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T18:38:22Z"
+  },
+  "replies": [
+    {
+      "id": "r-6d012762fe",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:38:22Z",
+      "body": "SAFE を画面中央 x=540 基準（left: 80, right: 1000, width: 920）に再配置し、YouTube Shorts セーフエリアを保ちつつ全体を左右均等にバランス調整しました。"
+    }
+  ]
+}

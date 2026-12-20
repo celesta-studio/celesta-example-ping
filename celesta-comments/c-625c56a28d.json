@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "c-625c56a28d",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s1",
+    "from": 71,
+    "point": {
+      "x": 0.333,
+      "y": 0.134
+    }
+  },
+  "lastSeen": {
+    "frame": 71,
+    "chapterName": "掴み：ping は略語？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:12:05Z",
+  "body": "カーソルがハイライトする度に上下している、治すべき。",
+  "resolved": {
+    "by": "MOCHIZUKI Kanon",
+    "at": "2026-12-20T18:33:29Z"
+  },
+  "replies": [
+    {
+      "id": "r-88fd075300",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:38:22Z",
+      "body": "カーソル文字「█」をテキスト文字列に結合せず、anchorY=\"baseline\" + useTextMetrics で計測した位置に独立した <Rect> として描画する TerminalCursorLine へ置き換え、点滅時の上下ズレを解消しました。"
+    }
+  ]
+}

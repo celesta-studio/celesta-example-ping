@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "c-c35fd97fc9",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s2",
+    "from": 391
+  },
+  "lastSeen": {
+    "frame": 645,
+    "chapterName": "Q. そもそも ping って？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:20:48Z",
+  "body": "この辺、カメラ固定じゃなく今動いているところに寄せたい",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T18:38:22Z"
+  },
+  "replies": [
+    {
+      "id": "r-0a5ed8959e",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:38:22Z",
+      "body": "S2 に <Camera> トラッキングを追加し、エコー要求（Type 8）を追って右の HOST B へ、エコー応答（Type 0）を追って左の HOST A へ、さらに下の RTT 出力行・RFC 792 検索欄へと動く対象に寄せるカメラワークを実装しました。"
+    }
+  ]
+}
