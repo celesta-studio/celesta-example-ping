@@ -1,4 +1,4 @@
-import { Group, Rect, Static, Text, useTextMetrics } from '@celesta.studio/react';
+import { Group, Image, Rect, Static, Text, useTextMetrics } from '@celesta.studio/react';
 import { Circle, Line } from '@celesta.studio/shapes';
 import { COLORS, FONTS, HEIGHT, WIDTH } from '../theme';
 
@@ -50,6 +50,29 @@ export function TerminalCursorLine({
         />
       )}
     </Group>
+  );
+}
+
+/**
+ * Full-bleed 1983 computer lab desk overhead photograph backdrop (darkened gently so
+ * document cards, sticky notes, and subtitles stay effortlessly legible).
+ */
+export function DeskBackdrop({ dimOpacity = 0.28 }: { dimOpacity?: number }) {
+  return (
+    <Static deps={[dimOpacity]}>
+      <Group>
+        <Image
+          src="./assets/desk-1983.jpg"
+          x={0}
+          y={0}
+          width={WIDTH}
+          height={HEIGHT}
+          fit="cover"
+          vignette={{ amount: 0.35, radius: 0.62, softness: 0.55 }}
+        />
+        <Rect width={WIDTH} height={HEIGHT} fill="#060D08" opacity={dimOpacity} />
+      </Group>
+    </Static>
   );
 }
 

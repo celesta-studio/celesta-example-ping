@@ -16,5 +16,17 @@
   },
   "author": "MOCHIZUKI Kanon",
   "createdAt": "2026-12-20T18:53:49Z",
-  "body": "筆記体になってない？"
+  "body": "筆記体になってない？",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T18:56:50Z"
+  },
+  "replies": [
+    {
+      "id": "r-65b5806816",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:56:50Z",
+      "body": "Mike Muuss の記事（The Story of the PING Program）は手紙ではなく Web 上の解説記事・技術文書のため、筆記体（Dancing Script）をやめて標準的な欧文セリフ体（IBM Plex Serif / Italic）へ変更しました。"
+    }
+  ]
 }

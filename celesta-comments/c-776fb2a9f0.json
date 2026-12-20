@@ -12,5 +12,23 @@
   },
   "author": "MOCHIZUKI Kanon",
   "createdAt": "2026-12-20T18:54:21Z",
-  "body": "この辺真っ黒背景が来るので、なんらかの背景画像が欲しいかも"
+  "body": "この辺真っ黒背景が来るので、なんらかの背景画像が欲しいかも",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T18:56:50Z"
+  },
+  "replies": [
+    {
+      "id": "r-e0293581a9",
+      "author": "MOCHIZUKI Kanon",
+      "createdAt": "2026-12-20T18:55:56Z",
+      "body": "もしくは背景が地味すぎるか。\n自作だが ref: https://www.youtube.com/shorts/uwCdO-Qv1Qg"
+    },
+    {
+      "id": "r-5b9204ba4c",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:56:50Z",
+      "body": "1983 年の端末室の作業机を真上から見た背景画像（assets/desk-1983.jpg、生成イメージ）を追加し、S5・S6 の文書カード背面に配置しました。クレジットにも「背景はイメージ」を追記し、assets/ATTRIBUTIONS.md へ記載済みです。"
+    }
+  ]
 }

@@ -11,7 +11,7 @@ import {
   useTextMetrics,
 } from '@celesta.studio/react';
 import { Line } from '@celesta.studio/shapes';
-import { CrtBackdrop, StickyNote } from '../components/TerminalPrimitives';
+import { DeskBackdrop, StickyNote } from '../components/TerminalPrimitives';
 import type { CueFrames } from '../sfx';
 import { COLORS, FONTS, FPS, SAFE } from '../theme';
 
@@ -110,7 +110,7 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
 
   return (
     <Group>
-      <CrtBackdrop scanlineOpacity={0.18} />
+      <DeskBackdrop dimOpacity={0.26} />
 
       <Camera x={cam.x} y={cam.y} zoom={cam.zoom} rotation={cam.rotation}>
         {/* PART 1: RFC 1208 Page (scrolled down to verb entry, cleanly exits as chat enters) */}

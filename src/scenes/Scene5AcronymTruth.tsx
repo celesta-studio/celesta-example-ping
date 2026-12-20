@@ -10,7 +10,7 @@ import {
   useTextMetrics,
 } from '@celesta.studio/react';
 import { Line } from '@celesta.studio/shapes';
-import { CrtBackdrop, StickyNote } from '../components/TerminalPrimitives';
+import { DeskBackdrop, StickyNote } from '../components/TerminalPrimitives';
 import type { CueFrames } from '../sfx';
 import { COLORS, FONTS, FPS, SAFE } from '../theme';
 
@@ -76,12 +76,12 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
     extrapolateRight: 'clamp',
   });
 
-  // Exact font metrics for zero-misalignment highlighter (RFC 1208 Serif) & underline (Mike Muuss Cursive)!
+  // Exact font metrics for zero-misalignment highlighter (RFC 1208 Serif) & underline (Mike Muuss Editorial Serif)
   const rfcQuoteStyle = { fontFamily: FONTS.docSerif, fontSize: 28, fontWeight: 700 } as const;
   const rfcLine1M = useTextMetrics('Packet internet', rfcQuoteStyle);
   const rfcLine2M = useTextMetrics('groper.', rfcQuoteStyle);
 
-  const muussQuoteStyle = { fontFamily: FONTS.cursive, fontSize: 42, fontWeight: 700 } as const;
+  const muussQuoteStyle = { fontFamily: FONTS.docSerif, fontSize: 30, fontWeight: 700 } as const;
   const muussLine1M = useTextMetrics('“perhaps we\'re', muussQuoteStyle);
   const muussLine2M = useTextMetrics('both right.”', muussQuoteStyle);
 
@@ -128,7 +128,7 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
 
   return (
     <Group>
-      <CrtBackdrop scanlineOpacity={0.18} />
+      <DeskBackdrop dimOpacity={0.22} />
 
       <Camera x={cam.x} y={cam.y} zoom={cam.zoom} rotation={cam.rotation}>
         {/* Center vertical split rule */}
@@ -269,7 +269,7 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           </Text>
         </Group>
 
-        {/* RIGHT CARD: Mike Muuss's Personal Account (Letter / Stationery style with Cursive font) */}
+        {/* RIGHT CARD: Mike Muuss's Essay (Editorial Serif article card — NOT cursive) */}
         <Group
           x={rightX}
           y={rightY}
@@ -277,7 +277,7 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           opacity={enterR}
         >
           <Rect x={8} y={10} width={cardW} height={cardH} fill="#00000080" />
-          <Rect width={cardW} height={cardH} fill="#F7F0DF" stroke="#B7A88C" strokeWidth={2} />
+          <Rect width={cardW} height={cardH} fill="#F4F1E6" stroke="#A6AE9F" strokeWidth={2} />
           <Rect width={cardW} height={48} fill="#143322" />
           <Text
             x={20}
@@ -288,21 +288,8 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
             fontWeight={700}
             color={COLORS.phosphorBright}
           >
-            Mike Muuss — Personal Note
+            Mike Muuss — Essay (ARL)
           </Text>
-
-          {/* Faint stationery ruling lines */}
-          {[156, 198, 240, 294, 344].map((ry) => (
-            <Line
-              key={`rule_${ry}`}
-              x1={24}
-              y1={ry}
-              x2={cardW - 24}
-              y2={ry}
-              stroke="#DDD2BC"
-              strokeWidth={1}
-            />
-          ))}
 
           <Text
             x={24}
@@ -314,26 +301,26 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           >
             The Story of the PING Program
           </Text>
-          <Line x1={24} y1={104} x2={cardW - 24} y2={104} stroke="#C2B59B" strokeWidth={1.5} />
+          <Line x1={24} y1={104} x2={cardW - 24} y2={104} stroke="#B8B2A2" strokeWidth={1.5} />
 
-          {/* Personal account body in Cursive (Dancing Script) */}
+          {/* Essay body in Editorial Serif (IBM Plex Serif) */}
           <Text
             x={24}
-            y={122}
+            y={124}
             maxWidth={cardW - 48}
-            fontFamily={FONTS.cursive}
-            fontSize={29}
-            fontWeight={600}
+            fontFamily={FONTS.docSerif}
+            fontSize={21}
+            fontWeight={400}
             color={COLORS.inkMuted}
-            style={{ lineHeight: 40 }}
+            style={{ lineHeight: 33 }}
           >
             I've heard second-hand that Dave Mills offered this expansion...
           </Text>
 
-          {/* Exact baseline-aligned cursive quote + measured red ink underline */}
+          {/* Exact baseline-aligned Editorial Serif quote + measured red ink underline */}
           <Text
             x={24}
-            y={284}
+            y={278}
             anchorY="baseline"
             style={muussQuoteStyle}
             color={COLORS.ink}
@@ -344,16 +331,16 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
             <Group>
               <Line
                 x1={24}
-                y1={296}
+                y1={290}
                 x2={24 + Math.ceil(muussLine1M.width) * Math.min(1, ulP / 0.55)}
-                y2={296}
+                y2={290}
                 stroke={COLORS.stampRed}
                 strokeWidth={6}
               />
               {ulP < 0.55 && (
                 <Rect
                   x={24 + Math.ceil(muussLine1M.width) * (ulP / 0.55) - 3}
-                  y={289}
+                  y={283}
                   width={8}
                   height={14}
                   fill="#7F1D1D"
@@ -364,7 +351,7 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
 
           <Text
             x={24}
-            y={334}
+            y={324}
             anchorY="baseline"
             style={muussQuoteStyle}
             color={COLORS.ink}
@@ -374,9 +361,9 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           {ulP > 0.45 && (
             <Line
               x1={24}
-              y1={346}
+              y1={336}
               x2={24 + Math.ceil(muussLine2M.width) * Math.min(1, (ulP - 0.45) / 0.55)}
-              y2={346}
+              y2={336}
               stroke={COLORS.stampRed}
               strokeWidth={6}
             />
@@ -387,9 +374,9 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
             y={374}
             anchorX={1}
             anchorY="baseline"
-            fontFamily={FONTS.cursive}
-            fontSize={24}
-            fontWeight={700}
+            fontFamily={FONTS.docItalic}
+            fontSize={20}
+            fontWeight={400}
             color={COLORS.inkMuted}
           >
             — Mike Muuss

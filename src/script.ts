@@ -49,13 +49,13 @@ export const SCENE_META: Record<SceneId, SceneMeta> = {
     id: 's5',
     title: 'Q. じゃあ略語はウソ？',
     qTag: 'じゃあ略語はウソ？',
-    credit: 'RFC 1208 (1991) / Mike Muuss',
+    credit: 'RFC 1208 (1991) / Mike Muuss（背景はイメージ）',
   },
   s6: {
     id: 's6',
     title: 'Q. 動詞にもなった？',
     qTag: '動詞にもなった？',
-    credit: 'RFC 1208 (1991) / The Jargon File',
+    credit: 'RFC 1208 (1991) / The Jargon File（背景はイメージ）',
   },
   s7: {
     id: 's7',

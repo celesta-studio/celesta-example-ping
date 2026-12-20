@@ -32,9 +32,13 @@
 | Noto Sans JP (Noto Sans CJK JP) | `fonts/NotoSansJP-Medium.otf`, `Bold.otf`, `Black.otf` | Copyright 2014–2023 The Noto Project Authors (Google / Adobe) | SIL Open Font License 1.1 | `fonts/NotoSansJP-OFL.txt` |
 | Inter | `fonts/Inter-Regular.woff2` | Copyright 2020 The Inter Project Authors | SIL Open Font License 1.1 | `fonts/OFL.txt` |
 
-## 映像内グラフィック
+## 映像内グラフィック・背景画像
 
-- 端末画面・2台のコンピュータ模式図・ミシン目付き連続用紙と C 擬似コード・円形ソナースコープ・オフィス平面図・チャット UI・RFC／記事の再組版カードはすべて Celesta のベクター／タイポグラフィプリミティブによる自作演出です（外部画像素材不使用、実際の ping ソースコード転載なし）。
+| ファイル | 内容 | 制作・出典 | 備考 |
+| --- | --- | --- | --- |
+| `assets/desk-1983.jpg` | 1983 年端末室・作業机の真上背景テクスチャ | AI 生成画像（Nano Banana） | 演出用背景イメージ（動画内クレジット表記あり） |
+
+- 端末画面・2台のコンピュータ模式図・ミシン目付き連続用紙と C 擬似コード・円形ソナースコープ・オフィス平面図・チャット UI・RFC／記事の再組版カードはすべて Celesta のベクター／タイポグラフィプリミティブによる自作演出です（実際の ping ソースコード転載なし）。
 
 ## 一次資料・参考資料（動画内引用・出典表記）
 
