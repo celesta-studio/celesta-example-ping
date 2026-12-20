@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "celesta": {
+      "commit": "3e0b2645d85d32691eef71f798456a74a1c11969",
+      "computedHash": "f3f599791c9dffe0133992da4736bf8ff9bb4ea012fb53fedfe153daa3701928",
+      "skillPath": "skills/celesta/SKILL.md",
+      "source": "celesta-studio/Celesta",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
