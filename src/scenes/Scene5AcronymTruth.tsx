@@ -1,416 +1,193 @@
-import { Camera } from '@celesta.studio/layout';
+import { Group, Rect, useCurrentFrame } from '@celesta.studio/react';
+import { Circle, Line } from '@celesta.studio/shapes';
 import {
-  Easings,
-  Group,
-  Rect,
-  Text,
-  interpolate,
-  keyframes,
-  useCurrentFrame,
-  useTextMetrics,
-} from '@celesta.studio/react';
-import { Line } from '@celesta.studio/shapes';
-import { DeskBackdrop, StickyNote } from '../components/TerminalPrimitives';
+  Backdrop,
+  Dust,
+  Page,
+  Paper,
+  Title,
+  ink,
+  out,
+  red,
+  shadow,
+  sweep,
+  teal,
+} from '../components/Studio';
+import { FONTS } from '../theme';
 import type { CueFrames } from '../sfx';
-import { COLORS, FONTS, FPS, SAFE } from '../theme';
+
+export function Glossary({
+  highlight,
+  example = 0,
+  verb = false,
+}: {
+  highlight: number;
+  verb?: boolean;
+  example?: number;
+}) {
+  return (
+    <>
+      <Page masthead="A Glossary of Networking Terms" folio="RFC 1208    /    March 1991    /    13" />
+      <Title y={-295} size={156} font={FONTS.docSerif} color={ink}>
+        ping
+      </Title>
+      <Rect x={-392} y={-148} width={784 * out(highlight, 23)} height={84} fill="#FFDA56" />
+      <Title y={-107} size={61} color={ink} font={FONTS.docSerif}>
+        Packet internet groper.
+      </Title>
+      <Line x1={-356} x2={356} y1={-10} y2={-10} stroke={teal} strokeWidth={3} />
+      {verb && (
+        <>
+          <Title y={127} size={55} color={ink} font={FONTS.docSerif}>
+            {'The term is used\nas a verb:'}
+          </Title>
+          <Group opacity={example}>
+            <Title y={375} size={59} color={teal} font={FONTS.docSerif}>
+              {'“Ping host X to see\nif it is up!”'}
+            </Title>
+          </Group>
+        </>
+      )}
+    </>
+  );
+}
+
+// The lens shows the same page, enlarged about the moving point of interest.
+function Lens({ age }: { age: number }) {
+  const move = sweep(age - 37, 48);
+  const x = 56 - 342 * move + 1050 * (1 - out(age, 19)) - 1140 * sweep(age - 112, 26);
+  const y = -478 + 8 * Math.sin(age / 22);
+  return (
+    <Group x={x} y={y} shadow={shadow}>
+      <Group rotation={-51}>
+        <Rect
+          x={-27}
+          y={178}
+          width={54}
+          height={366}
+          fill="#713816"
+          stroke="#D49C4C"
+          strokeWidth={6}
+          cornerRadius={21}
+        />
+        <Rect x={-35} y={178} width={70} height={79} fill="#BC893A" />
+      </Group>
+      <Group clip={{ x: -191, y: -191, width: 382, height: 382, cornerRadius: 191 }}>
+        <Group scale={1.38}>
+          <Group x={-x} y={-y}>
+            <Glossary highlight={-1} />
+          </Group>
+        </Group>
+      </Group>
+      <Circle anchorX={0.5} anchorY={0.5} radius={205} stroke="#805325" strokeWidth={22} />
+      <Circle anchorX={0.5} anchorY={0.5} radius={201} stroke="#FFD579" strokeWidth={8} />
+      <Circle x={-96} y={-148} radius={41} fill="#FFFFFF67" />
+    </Group>
+  );
+}
 
 export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
-  const frame = useCurrentFrame();
-  const s5Start = cues.s5.from;
-  const dur = cues.s5.durationInFrames;
-
-  const hlLocal = cues.s5HighlightFrame - s5Start;
-  const ulLocal = cues.s5UnderlineFrame - s5Start;
-  const convLocal = cues.s5ConvergeFrame - s5Start;
-
-  const enterL = interpolate(frame, [0, 18], [0, 1], {
-    easing: Easings.easeOutExpo,
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const enterR = interpolate(frame, [8, 26], [0, 1], {
-    easing: Easings.easeOutExpo,
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-
-  // Yellow highlighter sweep across "Packet internet" then "groper."
-  const hlP = interpolate(frame, [hlLocal, hlLocal + 16], [0, 1], {
-    easing: Easings.easeInOutExpo,
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-
-  // Red ink underline sweep beneath "perhaps we're" then "both right."
-  const ulP = interpolate(frame, [ulLocal, ulLocal + 16], [0, 1], {
-    easing: Easings.easeInOutExpo,
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-
-  const convP = interpolate(frame, [convLocal, convLocal + 22], [0, 1], {
-    easing: Easings.easeInOutExpo,
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-
-  const driftY = Math.sin(frame * 0.055) * 7;
-  const driftRotL = Math.sin(frame * 0.04) * 0.6;
-  const driftRotR = Math.cos(frame * 0.045) * 0.6;
-
-  const cardW = 468;
-  const cardH = 482;
-
-  const leftX =
-    interpolate(enterL, [0, 1], [-480, SAFE.left + 4]) + interpolate(convP, [0, 1], [0, 140]);
-  const leftY = SAFE.top + 124 + driftY + interpolate(convP, [0, 1], [0, 32]);
-
-  const rightX =
-    interpolate(enterR, [0, 1], [SAFE.right + 120, SAFE.right - cardW - 4]) +
-    interpolate(convP, [0, 1], [0, -132]);
-  const rightY = SAFE.top + 412 - driftY + interpolate(convP, [0, 1], [0, -82]);
-
-  const stickyP = interpolate(frame, [ulLocal - 24, ulLocal - 10], [0, 1], {
-    easing: Easings.easeOutExpo,
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-
-  // Exact font metrics for zero-misalignment highlighter (RFC 1208 Serif) & underline (Mike Muuss Editorial Serif)
-  const rfcQuoteStyle = { fontFamily: FONTS.docSerif, fontSize: 28, fontWeight: 700 } as const;
-  const rfcLine1M = useTextMetrics('Packet internet', rfcQuoteStyle);
-  const rfcLine2M = useTextMetrics('groper.', rfcQuoteStyle);
-
-  const muussQuoteStyle = { fontFamily: FONTS.docSerif, fontSize: 30, fontWeight: 700 } as const;
-  const muussLine1M = useTextMetrics('“perhaps we\'re', muussQuoteStyle);
-  const muussLine2M = useTextMetrics('both right.”', muussQuoteStyle);
-
-  // Camera: gentle editorial focus on left RFC 1208 card -> smooth glide to right Mike Muuss card -> pull back on convergence
-  const cam = keyframes(
-    frame,
-    [
-      { frame: 0, value: { x: SAFE.cx, y: SAFE.top + 500, zoom: 1.0, rotation: 0 } },
-      {
-        frame: Math.max(20, hlLocal + 12),
-        value: { x: SAFE.cx - 110, y: SAFE.top + 420, zoom: 1.15, rotation: -0.5 },
-        easing: Easings.easeInOutSine,
-      },
-      {
-        frame: Math.max(hlLocal + 22, ulLocal - 44),
-        value: { x: SAFE.cx - 95, y: SAFE.top + 430, zoom: 1.14, rotation: -0.3 },
-        easing: Easings.linear,
-      },
-      // Smooth slow glide across to Right Mike Muuss card (zero rapid luminance flash)
-      {
-        frame: ulLocal + 16,
-        value: { x: SAFE.cx + 110, y: SAFE.top + 560, zoom: 1.16, rotation: 0.45 },
-        easing: Easings.easeInOutSine,
-      },
-      // Pull out cleanly as both cards converge & overlap at center
-      {
-        frame: Math.max(ulLocal + 26, convLocal + 28),
-        value: { x: SAFE.cx, y: SAFE.top + 540, zoom: 1.03, rotation: 0 },
-        easing: Easings.easeInOutSine,
-      },
-      {
-        frame: dur,
-        value: { x: SAFE.cx, y: SAFE.top + 530, zoom: 1.06, rotation: -0.2 },
-        easing: Easings.linear,
-      },
-    ],
-    { fps: FPS },
-  );
-
-  const hl1W = Math.ceil(rfcLine1M.width) + 12;
-  const hl2W = Math.ceil(rfcLine2M.width) + 12;
-  const hlH = Math.ceil(rfcLine1M.ascent + rfcLine1M.descent) + 6;
-  const hlTopOffset = -Math.ceil(rfcLine1M.ascent) - 3;
-
+  const age = useCurrentFrame();
+  const f = age + cues.s5.from;
+  const book = f - cues.s5GlossaryFrame;
+  const mark = f - cues.s5HighlightFrame;
+  const essay = f - cues.s5EssayFrame;
+  const underline = f - cues.s5UnderlineFrame;
+  const end = f - cues.s5ConvergeFrame;
+  const enter = out(book + 9, 30);
+  const focus = sweep(mark + 51, 52);
+  const change = sweep(essay + 10, 26);
+  const pull = sweep(end + 11, 22);
   return (
-    <Group>
-      <DeskBackdrop dimOpacity={0.22} />
-
-      <Camera x={cam.x} y={cam.y} zoom={cam.zoom} rotation={cam.rotation}>
-        {/* Center vertical split rule */}
-        <Line
-          x1={SAFE.cx}
-          y1={SAFE.top + 86}
-          x2={SAFE.cx}
-          y2={SAFE.top + 1080}
-          stroke={COLORS.crtBorder}
-          strokeWidth={2}
-          dash={[8, 8]}
-          opacity={1 - convP}
-        />
-
-        {/* LEFT CARD: RFC 1208 (1991) Glossary Page */}
+    <>
+      <Backdrop plate="desk-1983" zoom={1.24 - 0.15 * enter + 0.11 * change} dim={0.04} />
+      {enter < 1 && (
         <Group
-          x={leftX}
-          y={leftY}
-          rotation={interpolate(convP, [0, 1], [-1.2, -2.4]) + driftRotL}
-          opacity={enterL}
+          opacity={1 - enter}
+          x={528}
+          y={830 - 180 * enter}
+          rotation={-5 + age * 0.04}
+          scale={0.92 + 0.16 * out(age, 115)}
+          shadow={shadow}
         >
-          <Rect x={8} y={10} width={cardW} height={cardH} fill="#00000080" />
-          <Rect width={cardW} height={cardH} fill="#F3EFE2" stroke="#9EA698" strokeWidth={2} />
-          <Rect width={cardW} height={48} fill="#18221B" />
-          <Text
-            x={20}
-            y={24}
-            anchorY={0.5}
-            fontFamily={FONTS.docSerif}
-            fontSize={20}
-            fontWeight={700}
-            color={COLORS.phosphor}
-          >
-            RFC 1208 (March 1991) p.13
-          </Text>
-
-          <Text
-            x={24}
-            y={72}
-            fontFamily={FONTS.docItalic}
-            fontSize={21}
-            fontWeight={400}
-            color={COLORS.inkMuted}
-          >
-            A Glossary of Networking Terms
-          </Text>
-          <Line x1={24} y1={106} x2={cardW - 24} y2={106} stroke="#B8B2A2" strokeWidth={1.5} />
-
-          {/* Code token "ping:" in Monospace; technical definition in Editorial Serif */}
-          <Text
-            x={24}
-            y={144}
-            anchorY="baseline"
-            fontFamily={FONTS.latin}
-            fontSize={24}
-            fontWeight={700}
-            color={COLORS.ink}
-          >
-            ping:
-          </Text>
-
-          {/* Line 1: Packet internet + animated yellow highlighter nib */}
-          {hlP > 0 && (
-            <Group>
-              <Rect
-                x={18}
-                y={186 + hlTopOffset}
-                width={Math.max(4, hl1W * Math.min(1, hlP / 0.65))}
-                height={hlH}
-                fill={COLORS.highlighter}
-              />
-              {hlP < 0.65 && (
-                <Rect
-                  x={18 + hl1W * (hlP / 0.65) - 3}
-                  y={186 + hlTopOffset - 4}
-                  width={8}
-                  height={hlH + 8}
-                  fill="#CA8A04"
-                />
-              )}
+          <Paper w={830} h={623} yellow />
+          {['Packet', 'INternet', 'Groper'].map((word, i) => (
+            <Group key={word} y={i * 161 - 161} x={-260} opacity={out(age - 35 - i * 10)}>
+              <Title size={132} font={FONTS.latin} x={i === 1 ? 39 : 0} color={red}>
+                {word.slice(0, i === 1 ? 2 : 1)}
+              </Title>
+              <Title size={102} font={FONTS.latin} x={i === 1 ? 306 : 212} color={ink}>
+                {word.slice(i === 1 ? 2 : 1)}
+              </Title>
             </Group>
-          )}
-          <Text
-            x={24}
-            y={186}
-            anchorY="baseline"
-            style={rfcQuoteStyle}
-            color={COLORS.ink}
-          >
-            Packet internet
-          </Text>
-
-          {/* Line 2: groper. */}
-          {hlP > 0.45 && (
-            <Rect
-              x={18}
-              y={228 + hlTopOffset}
-              width={Math.max(4, hl2W * Math.min(1, (hlP - 0.45) / 0.55))}
-              height={hlH}
-              fill={COLORS.highlighter}
-            />
-          )}
-          <Text
-            x={24}
-            y={228}
-            anchorY="baseline"
-            style={rfcQuoteStyle}
-            color={COLORS.ink}
-          >
-            groper.
-          </Text>
-
-          <Text
-            x={24}
-            y={258}
-            maxWidth={cardW - 48}
-            fontFamily={FONTS.docSerif}
-            fontSize={20}
-            fontWeight={400}
-            color={COLORS.inkMuted}
-            style={{ lineHeight: 29 }}
-          >
-            A program used to test reachability of destinations by sending them an ICMP echo request...
-          </Text>
-
-          <Rect x={24} y={398} width={cardW - 48} height={56} fill="#18221B" />
-          <Text
-            x={cardW / 2}
-            y={426}
-            anchorX={0.5}
-            anchorY={0.5}
-            fontFamily={FONTS.sans}
-            fontSize={23}
-            fontWeight={800}
-            color={COLORS.highlighter}
-          >
-            用語集に略語として記載あり
-          </Text>
+          ))}
         </Group>
-
-        {/* RIGHT CARD: Mike Muuss's Essay (Editorial Serif article card — NOT cursive) */}
+      )}
+      {enter > 0 && (
         <Group
-          x={rightX}
-          y={rightY}
-          rotation={interpolate(convP, [0, 1], [1.2, 2.2]) + driftRotR}
-          opacity={enterR}
+          opacity={enter}
+          x={544 - 144 * change}
+          y={1202 + 161 * (1 - enter) - 0.42 * Math.max(0, book) - 219 * focus - 201 * change}
+          rotation={-6 + 5 * focus - 6 * change}
+          scale={0.91 + 0.13 * focus - 0.21 * change}
+          shadow={shadow}
         >
-          <Rect x={8} y={10} width={cardW} height={cardH} fill="#00000080" />
-          <Rect width={cardW} height={cardH} fill="#F4F1E6" stroke="#A6AE9F" strokeWidth={2} />
-          <Rect width={cardW} height={48} fill="#143322" />
-          <Text
-            x={20}
-            y={24}
-            anchorY={0.5}
-            fontFamily={FONTS.docSerif}
-            fontSize={20}
-            fontWeight={700}
-            color={COLORS.phosphorBright}
-          >
-            Mike Muuss — Essay (ARL)
-          </Text>
-
-          <Text
-            x={24}
-            y={70}
-            fontFamily={FONTS.docItalic}
-            fontSize={20}
-            fontWeight={400}
-            color={COLORS.inkMuted}
-          >
+          <Glossary highlight={mark} />
+          {book >= 24 && book < 163 && <Lens age={book - 24} />}
+        </Group>
+      )}
+      {mark >= 0 && essay < 0 && (
+        <Group x={533 + 1240 * (1 - out(mark, 18))} y={1228 - 152 * focus} rotation={3} shadow={shadow}>
+          <Paper w={752} h={154} yellow />
+          <Title size={70} color={ink}>
+            略語として掲載
+          </Title>
+        </Group>
+      )}
+      {change > 0 && (
+        <Group
+          opacity={change}
+          x={540 + 276 * (1 - change)}
+          y={991 - 141 * out(essay, 147) + 88 * pull}
+          rotation={4 - 5 * out(essay, 160) + 6 * pull}
+          scale={0.92 + 0.09 * out(essay, 168) - 0.2 * pull}
+          shadow={shadow}
+        >
+          <Paper w={951} h={924} />
+          <Title y={-356} size={49} color={teal} font={FONTS.docSerif}>
             The Story of the PING Program
-          </Text>
-          <Line x1={24} y1={104} x2={cardW - 24} y2={104} stroke="#B8B2A2" strokeWidth={1.5} />
-
-          {/* Essay body in Editorial Serif (IBM Plex Serif) */}
-          <Text
-            x={24}
-            y={124}
-            maxWidth={cardW - 48}
-            fontFamily={FONTS.docSerif}
-            fontSize={21}
-            fontWeight={400}
-            color={COLORS.inkMuted}
-            style={{ lineHeight: 33 }}
-          >
-            I've heard second-hand that Dave Mills offered this expansion...
-          </Text>
-
-          {/* Exact baseline-aligned Editorial Serif quote + measured red ink underline */}
-          <Text
-            x={24}
-            y={278}
-            anchorY="baseline"
-            style={muussQuoteStyle}
-            color={COLORS.ink}
-          >
-            “perhaps we're
-          </Text>
-          {ulP > 0 && (
-            <Group>
-              <Line
-                x1={24}
-                y1={290}
-                x2={24 + Math.ceil(muussLine1M.width) * Math.min(1, ulP / 0.55)}
-                y2={290}
-                stroke={COLORS.stampRed}
-                strokeWidth={6}
-              />
-              {ulP < 0.55 && (
-                <Rect
-                  x={24 + Math.ceil(muussLine1M.width) * (ulP / 0.55) - 3}
-                  y={283}
-                  width={8}
-                  height={14}
-                  fill="#7F1D1D"
-                />
-              )}
-            </Group>
-          )}
-
-          <Text
-            x={24}
-            y={324}
-            anchorY="baseline"
-            style={muussQuoteStyle}
-            color={COLORS.ink}
-          >
-            both right.”
-          </Text>
-          {ulP > 0.45 && (
+          </Title>
+          <Line x1={-427} x2={427} y1={-282} y2={-282} stroke={teal} strokeWidth={4} />
+          <Title y={-196} size={62} color={ink} font={FONTS.docSerif}>
+            Mike Muuss
+          </Title>
+          <Title size={53} y={-67} color={ink}>
+            ミルズが考えたと
+          </Title>
+          <Group opacity={out(essay - 74, 10)}>
+            <Title size={61} y={29} color={red}>
+              人づてに聞いた
+            </Title>
+          </Group>
+          <Group opacity={out(underline + 12, 18)}>
+            <Title size={75} y={214} font={FONTS.docSerif} color={ink}>
+              {"“perhaps we're"}
+            </Title>
+            <Title size={75} y={307} font={FONTS.docSerif} color={ink}>
+              both right.”
+            </Title>
             <Line
-              x1={24}
-              y1={336}
-              x2={24 + Math.ceil(muussLine2M.width) * Math.min(1, (ulP - 0.45) / 0.55)}
-              y2={336}
-              stroke={COLORS.stampRed}
-              strokeWidth={6}
+              x1={-227}
+              x2={-227 + 474 * out(underline, 18)}
+              y1={368}
+              y2={357}
+              stroke={red}
+              strokeWidth={10}
             />
-          )}
-
-          <Text
-            x={cardW - 26}
-            y={374}
-            anchorX={1}
-            anchorY="baseline"
-            fontFamily={FONTS.docItalic}
-            fontSize={20}
-            fontWeight={400}
-            color={COLORS.inkMuted}
-          >
-            — Mike Muuss
-          </Text>
-
-          <Rect x={24} y={398} width={cardW - 48} height={56} fill={COLORS.stampRed} />
-          <Text
-            x={cardW / 2}
-            y={426}
-            anchorX={0.5}
-            anchorY={0.5}
-            fontFamily={FONTS.sans}
-            fontSize={24}
-            fontWeight={800}
-            color="#FFFFFF"
-          >
-            「二人とも正しいのかも」
-          </Text>
+          </Group>
         </Group>
-
-        {/* Sticky Note: 人づての話（本人談） — enters via crisp scale/slide (full opacity so contrast stays >= 4.5:1) */}
-        {stickyP > 0.05 && (
-          <StickyNote
-            x={SAFE.left + 20}
-            y={SAFE.top + 960 + interpolate(stickyP, [0, 1], [28, 0])}
-            width={408}
-            title="NOTE // ATTRIBUTION"
-            body="人づての話（本人談）"
-            rotation={-1.8}
-            opacity={1}
-            scale={interpolate(stickyP, [0, 1], [0.85, 1])}
-          />
-        )}
-      </Camera>
-    </Group>
+      )}
+      <Dust />
+    </>
   );
 }

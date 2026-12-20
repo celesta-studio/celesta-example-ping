@@ -66,6 +66,7 @@ export async function prepare() {
     scene: SCRIPT[idx].scene,
     speaker: SCRIPT[idx].speaker,
     chunks: SCRIPT[idx].chunks,
+    phraseStarts: SCRIPT[idx].phraseStarts,
     timing: narrated.narration?.query
       ? timingFromVoicevox(narrated.narration.query)
       : undefined,

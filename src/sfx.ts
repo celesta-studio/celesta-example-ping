@@ -19,74 +19,56 @@ export function computeCueFrames(voice: VoiceBundle) {
   const s6 = voice.sceneRange('s6');
   const s7 = voice.sceneRange('s7');
 
-  const s1_01 = voice.lineOf('s1_01');
-  const s2_02 = voice.lineOf('s2_02');
-  const s2_03 = voice.lineOf('s2_03');
-  const s2_05 = voice.lineOf('s2_05');
-  const s2_06 = voice.lineOf('s2_06');
-  const s2_07 = voice.lineOf('s2_07');
-  const s3_01 = voice.lineOf('s3_01');
-  const s3_02 = voice.lineOf('s3_02');
-  const s3_03 = voice.lineOf('s3_03');
-  const s3_04 = voice.lineOf('s3_04');
-  const s3_05 = voice.lineOf('s3_05');
-  const s4_01 = voice.lineOf('s4_01');
-  const s4_02 = voice.lineOf('s4_02');
-  const s4_03 = voice.lineOf('s4_03');
-  const s5_02 = voice.lineOf('s5_02');
-  const s5_03 = voice.lineOf('s5_03');
-  const s6_01 = voice.lineOf('s6_01');
-  const s6_02 = voice.lineOf('s6_02');
-  const s6_03 = voice.lineOf('s6_03');
-  const s6_04 = voice.lineOf('s6_04');
-  const s7_02 = voice.lineOf('s7_02');
-  const s7_04 = voice.lineOf('s7_04');
-  const s7_05 = voice.lineOf('s7_05');
-  const s7_06 = voice.lineOf('s7_06');
-  const s7_07 = voice.lineOf('s7_07');
+  const line = (id: string) => voice.lineOf(id).from;
+  const word = (id: string, chunk: number) => {
+    const cue = voice.subtitles.find((c) => c.id === id + '_' + chunk);
+    if (!cue) throw new Error('Missing subtitle cue for ' + id);
+    return cue.from;
+  };
 
-  // S1: red strikeout sweeps across at the end of zunda's opening line
-  const s1StrikeFrame = s1_01.from + Math.max(10, s1_01.durationInFrames - 4);
+  const s1StrikeFrame = line('s1_02') - 12;
+  const s2ReqFrame = line('s2_02') + 4;
+  const s2RepFrame = word('s2_02', 1);
+  const s2TimeLineFrame = line('s2_03') + 6;
+  const s2RfcEnterFrame = line('s2_05');
+  const s2SearchTypeStart = line('s2_06') + 6;
+  const s2ZeroHitsFrame = word('s2_07', 1);
 
-  // S2: echo request & reply + RFC 792 search
-  const s2ReqFrame = s2_02.from + 4;
-  const s2RepFrame = s2_02.from + Math.round(s2_02.durationInFrames * 0.52);
-  const s2TimeLineFrame = s2_03.from + 6;
-  const s2RfcEnterFrame = s2_05.from;
-  const s2SearchTypeStart = s2_06.from + 6;
-  const s2ZeroHitsFrame = s2_07.from + 4;
+  const s3StampDecFrame = word('s3_01', 1);
+  const s3StampJulFrame = line('s3_02') + 8;
+  const s3MillsFrame = word('s3_02', 1);
+  const s3DemoFrame = word('s3_02', 2);
+  const s3CodeFrame = line('s3_03');
+  const s3KernelShiftFrame = word('s3_03', 2);
+  const s3CountStartFrame = line('s3_04');
+  const s3CountEndFrame = word('s3_04', 2) + 10;
+  const s3ShockFrame = line('s3_05');
 
-  // S3: dates, C code printing, 1000-line counter settle, kernel highlight
-  const s3StampDecFrame = s3_01.from + 12;
-  const s3StampJulFrame = s3_02.from + 8;
-  const s3KernelShiftFrame = s3_03.from + Math.round(s3_03.durationInFrames * 0.42);
-  const s3CountStartFrame = s3_04.from;
-  const s3CountEndFrame = s3_04.from + Math.max(24, s3_04.durationInFrames - 4);
-  const s3ShockFrame = s3_05.from;
-
-  // S4: sonar ping emission -> bounce -> match-cut to terminal time= line
-  const s4PingEmitFrame = s4_01.from + 10;
+  const s4PingEmitFrame = line('s4_02') - 12;
   const s4PingHitFrame = s4PingEmitFrame + 28;
-  const s4MatchCutFrame = s4_02.from + Math.round(s4_02.durationInFrames * 0.62);
-  const s4SecondPingFrame = s4_03.from + 6;
+  const s4MatchCutFrame = word('s4_02', 3);
+  const s4SecondPingFrame = line('s4_03') + 6;
+  const s4OriginFrame = word('s4_04', 1);
 
-  // S5: RFC 1208 highlighter, Muuss underline, cards converge
-  const s5HighlightFrame = s5_02.from + 18;
-  const s5UnderlineFrame = s5_03.from + Math.round(s5_03.durationInFrames * 0.65);
-  const s5ConvergeFrame = s5_03.from + Math.max(10, s5_03.durationInFrames - 8);
+  const s5GlossaryFrame = line('s5_02');
+  const s5HighlightFrame = word('s5_02', 2) - 8;
+  const s5EssayFrame = line('s5_03');
+  const s5UnderlineFrame = word('s5_03', 3);
+  const s5ConvergeFrame = line('s5_04');
 
-  // S6: RFC 1208 verb scroll, example pop, chat bubble, Jargon File underline
-  const s6VerbZoomFrame = s6_01.from + 10;
-  const s6ExamplePopFrame = s6_02.from + 6;
-  const s6ChatPopFrame = s6_03.from + 8;
-  const s6JargonUnderlineFrame = s6_04.from + 22;
+  const s6VerbZoomFrame = word('s6_01', 2) - 12;
+  const s6ExamplePopFrame = line('s6_02') + 6;
+  const s6ChatPopFrame = word('s6_03', 1);
+  const s6JargonFrame = line('s6_04');
+  const s6JargonUnderlineFrame = word('s6_04', 2);
 
-  // S7: 1-second floorplan sonar pings, fault found, outro terminal loop
-  const s7FloorStartFrame = s7_02.from + 4;
-  const s7FaultFrame = s7_04.from + 10;
-  const s7PayoffFrame = s7_05.from;
-  const s7MoralFrame = s7_06.from;
-  const s7OutroTerminalFrame = s7_07.from;
+  const s7SynthFrame = line('s7_02');
+  const s7SpeakerFrame = word('s7_02', 3);
+  const s7WireFrame = word('s7_03', 2);
+  const s7FaultFrame = line('s7_04') + 10;
+  const s7PayoffFrame = line('s7_05');
+  const s7MoralFrame = line('s7_06');
+  const s7OutroTerminalFrame = line('s7_07');
 
   return {
     s1,
@@ -105,6 +87,9 @@ export function computeCueFrames(voice: VoiceBundle) {
     s2ZeroHitsFrame,
     s3StampDecFrame,
     s3StampJulFrame,
+    s3MillsFrame,
+    s3DemoFrame,
+    s3CodeFrame,
     s3KernelShiftFrame,
     s3CountStartFrame,
     s3CountEndFrame,
@@ -113,14 +98,20 @@ export function computeCueFrames(voice: VoiceBundle) {
     s4PingHitFrame,
     s4MatchCutFrame,
     s4SecondPingFrame,
+    s4OriginFrame,
+    s5GlossaryFrame,
     s5HighlightFrame,
+    s5EssayFrame,
     s5UnderlineFrame,
     s5ConvergeFrame,
     s6VerbZoomFrame,
     s6ExamplePopFrame,
     s6ChatPopFrame,
+    s6JargonFrame,
     s6JargonUnderlineFrame,
-    s7FloorStartFrame,
+    s7SynthFrame,
+    s7SpeakerFrame,
+    s7WireFrame,
     s7FaultFrame,
     s7PayoffFrame,
     s7MoralFrame,
@@ -135,21 +126,21 @@ export function buildSfxScore(voice: VoiceBundle, cues: CueFrames) {
 
   return defineScore({ fps: FPS, durationInFrames: total, seed: 198312 }, (s) => {
     s.master({ gain: 0.72, fadeOut: 0.4, reverb: 0.32 });
-    s.program('sonar', 'glock', { gain: 0.9, reverb: 0.72, bright: 0.85 });
+    s.program('sonar', 'glock', { gain: 0.67, reverb: 0.68, bright: 0.51 });
     s.program('blip', 'vibes', { gain: 0.6, reverb: 0.45, bright: 0.7 });
 
     // S1: keyboard typing for `$ ping example.com` + strikeout slash
-    const s1Ticks = typewriterFrames(S1_COMMAND, { from: 3, framesPerChar: 2 }).filter(
+    const s1Ticks = typewriterFrames(S1_COMMAND.slice(7), { from: 2, framesPerChar: 2 }).filter(
       (f) => f < total - 2,
     );
     s.ticks(s1Ticks, { sound: 'tick', vel: 0.55, vary: 0.8 });
-    s.fx('whoosh', { frame: cues.s1StrikeFrame, dur: 0.35, vel: 0.75 });
+    s.fx('whoosh', { frame: cues.s1StrikeFrame, dur: 0.35, vel: 0.58 });
     s.fx('thud', { frame: cues.s1StrikeFrame + 4, vel: 0.65 });
 
     // Chapter transitions (whooshes landing right on scene cuts)
     for (const sceneFrom of [cues.s2.from, cues.s3.from, cues.s5.from, cues.s6.from, cues.s7.from]) {
       if (sceneFrom > 10 && sceneFrom < total) {
-        s.fx('whoosh', { frame: sceneFrom, dur: 0.32, reverse: true, vel: 0.52 });
+        s.fx('whoosh', { frame: sceneFrom, dur: 0.32, reverse: true, vel: 0.37 });
       }
     }
 
@@ -168,20 +159,22 @@ export function buildSfxScore(voice: VoiceBundle, cues: CueFrames) {
     s.fx('thud', { frame: cues.s3StampJulFrame, vel: 0.62 });
     s.fx('click', { frame: cues.s3KernelShiftFrame, vel: 0.65, pitch: 2 });
     const printTicks: number[] = [];
-    for (let f = cues.s3CountStartFrame; f < cues.s3CountEndFrame; f += 4) {
+    for (let f = cues.s3CodeFrame + 17; f < cues.s3CountEndFrame; f += 4) {
       printTicks.push(f);
     }
-    s.ticks(printTicks, { sound: 'tick', vel: 0.4, vary: 1.2 });
+    s.ticks(printTicks, { sound: 'tick', vel: 0.29, vary: 1.2 });
     s.fx('chime', { frame: cues.s3CountEndFrame, vel: 0.65 });
     s.fx('pop', { frame: cues.s3ShockFrame, vel: 0.6, pitch: 5 });
 
     // S4: Hero Sonar "PING!" + bounce + match-cut terminal arrival
     s.note('sonar', 'A6', { frame: cues.s4PingEmitFrame, dur: 1.1, vel: 0.85 });
     s.note('blip', 'E6', { frame: cues.s4PingHitFrame, dur: 0.5, vel: 0.55 });
-    s.note('sonar', 'A6', { frame: cues.s4MatchCutFrame, dur: 0.8, vel: 0.78 });
+    s.note('sonar', 'A6', { frame: cues.s4MatchCutFrame, dur: 0.73, vel: 0.63 });
     s.fx('click', { frame: cues.s4MatchCutFrame, vel: 0.7 });
     s.note('blip', 'A6', { frame: cues.s4SecondPingFrame, dur: 0.6, vel: 0.45 });
 
+    s.fx('whoosh', { frame: cues.s5GlossaryFrame, reverse: true, dur: 0.35, vel: 0.33 });
+    s.fx('whoosh', { frame: cues.s5EssayFrame, reverse: true, dur: 0.28, vel: 0.28, pitch: 3 });
     // S5: highlighter sweep + underline + card converge
     s.fx('whoosh', { frame: cues.s5HighlightFrame, dur: 0.25, vel: 0.48, pitch: 6 });
     s.fx('tick', { frame: cues.s5UnderlineFrame, vel: 0.55, pitch: 3 });
@@ -192,15 +185,17 @@ export function buildSfxScore(voice: VoiceBundle, cues: CueFrames) {
     s.fx('ding', { frame: cues.s6ChatPopFrame, vel: 0.62, pitch: 5 });
     s.fx('tick', { frame: cues.s6JargonUnderlineFrame, vel: 0.55, pitch: 4 });
 
+    s.fx('tick', { frame: cues.s6VerbZoomFrame, vel: 0.42 });
+    s.fx('whoosh', { frame: cues.s6JargonFrame, dur: 0.29, vel: 0.3 });
     // S7: 1-second rhythmic office speaker pings until fault found!
-    for (let f = cues.s7FloorStartFrame; f < cues.s7FaultFrame - 8; f += FPS) {
-      s.note('sonar', 'G6', { frame: f, dur: 0.35, vel: 0.68 });
+    for (let f = cues.s7SpeakerFrame; f < cues.s7FaultFrame; f += FPS) {
+      s.note('sonar', 'G6', { frame: f, dur: 0.29, vel: 0.53 });
     }
     // Fault found — abrupt stop + alert chime
     s.fx('thud', { frame: cues.s7FaultFrame, vel: 0.72, pitch: -2 });
     s.fx('chime', { frame: cues.s7PayoffFrame, vel: 0.65 });
 
-    // Finale flourish: resonant harmonic sonar chord as "名前が先、使い方があと。" hits!
+    // Finale flourish: resonant harmonic sonar chord under the final question.
     s.fx('revswell', { frame: cues.s7OutroTerminalFrame + 4, dur: 0.45, vel: 0.55 });
     s.chord('blip', ['A5', 'E6', 'A6'], { frame: cues.s7OutroTerminalFrame + 6, dur: 1.5, vel: 0.72 });
     s.fx('sparkle', { frame: cues.s7OutroTerminalFrame + 16, dur: 0.85, vel: 0.42 });

@@ -38,8 +38,14 @@
 | --- | --- | --- | --- |
 | `assets/desk-1983.jpg` | 1983 年端末室・作業机の真上背景テクスチャ | AI 生成画像（Nano Banana） | 演出用背景イメージ（動画内クレジット表記あり） |
 | `assets/drafting-1983.jpg` | 1983 年ネットワーク研究室・製図台の真上背景テクスチャ | AI 生成画像（Nano Banana） | 演出用背景イメージ（動画内クレジット表記あり） |
+| `assets/terminal.jpg` | ブラウン管端末とキーボード | OpenAI 画像生成 | 演出用イメージ |
+| `assets/lab.jpg` | 夜の研究室 | OpenAI 画像生成 | 演出用イメージ |
+| `assets/ocean.jpg` | 潜水艦と岩壁 | OpenAI 画像生成 | 演出用イメージ |
+| `assets/speaker.jpg` | オフィスのスピーカー | OpenAI 画像生成 | 演出用イメージ |
+| `assets/wire.jpg` | 同軸ケーブルとコネクタ | OpenAI 画像生成 | 演出用イメージ |
 
-- 端末画面・2台のコンピュータ模式図・ミシン目付き連続用紙と C 擬似コード・円形ソナースコープ・オフィス平面図・チャット UI・RFC／記事の再組版カードはすべて Celesta のベクター／タイポグラフィプリミティブによる自作演出です（実際の ping ソースコード転載なし）。
+- [生成時のプロンプト](IMAGE_PROMPTS.md)
+- 端末内の表示、パケットの図解、連続用紙と疑似コード、ソナーの波紋、チャット、音の波形、資料の再組版は Celesta で描画した。数値・コード・機器の外観は説明用のイメージ。
 
 ## 一次資料・参考資料（動画内引用・出典表記）
 
@@ -51,3 +57,4 @@
    https://www.rfc-editor.org/rfc/rfc1208.txt
 4. *The Jargon File — “ping”*  
    https://techfak.uni-bielefeld.de/~joern/jargon/ping.HTML
+   第3義の英語表記は [The Jargon File 2.9.10（1992年版）](https://www.gutenberg.org/cache/epub/38/pg38-images.html) を参照。
