@@ -118,7 +118,9 @@ function renderHighlighted(text: string, accentColor: string) {
 }
 
 /**
- * Top-left Q-tag (章立て札) — crisp mechanical slide-in on Q scenes (S2..S6).
+ * Center-stage Q-card bumper -> smooth dock into top-left corner (S2..S6).
+ * Appears right in the viewer's central gaze for ~1 second so every new question is
+ * immediately perceived, then glides neatly up into the corner as a chapter indicator.
  */
 export function QTagHud({ voice }: { voice: VoiceBundle }) {
   const frame = useCurrentFrame();
@@ -127,61 +129,128 @@ export function QTagHud({ voice }: { voice: VoiceBundle }) {
   if (!meta.qTag) return null;
 
   const qIndex = ['s2', 's3', 's4', 's5', 's6'].indexOf(id) + 1;
-  const enter = interpolate(localFrame, [0, 12], [0, 1], {
+  const isPaperScene = id === 's3';
+
+  // Phase 1 (0..10f): snappy pop-in at screen center
+  const pop = spring({
+    frame: localFrame + 1,
+    fps: FPS,
+    config: { stiffness: 420, damping: 26, mass: 0.78 },
+  });
+
+  // Phase 2 (30..48f): smooth glide & scale down from center to top-left corner dock
+  const dockP = interpolate(localFrame, [30, 48], [0, 1], {
+    easing: Easings.easeInOutExpo,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  // Accent bar sweep along bottom edge while held at center
+  const barSweep = interpolate(localFrame, [4, 24], [0, 1], {
     easing: Easings.easeOutExpo,
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const slideX = interpolate(enter, [0, 1], [-56, 0]);
-  const isPaperScene = id === 's3';
 
   const labelStyle = {
     fontFamily: FONTS.sans,
-    fontSize: 28,
-    fontWeight: 800,
+    fontSize: 52,
+    fontWeight: 900,
   } as const;
   const labelW = useTextMetrics(meta.qTag, labelStyle).width;
-  const boxW = Math.ceil(labelW) + 46;
+  const badgeW = 132;
+  const bodyW = Math.ceil(labelW) + 80;
+  const cardW = badgeW + bodyW;
+  const cardH = 122;
+
+  const centerScale = Math.min(1, SAFE.width / cardW) * (0.86 + 0.14 * pop);
+  const dockedScale = 0.5;
+  const scale = interpolate(dockP, [0, 1], [centerScale, dockedScale]);
+
+  // Anchor is card center -> interpolate from dead-center gaze (540, 780) to top-left dock
+  const dockedCx = SAFE.left + (cardW * dockedScale) / 2;
+  const dockedCy = SAFE.top - 12 + (cardH * dockedScale) / 2;
+  const x = interpolate(dockP, [0, 1], [SAFE.cx, dockedCx]);
+  const y = interpolate(dockP, [0, 1], [780, dockedCy]);
+  const tilt = interpolate(dockP, [0, 1], [-1.2 * (1 - pop * 0.4), 0]);
+
+  const accentColor = isPaperScene ? COLORS.stampRed : COLORS.phosphor;
 
   return (
-    <Group x={SAFE.left + slideX} y={SAFE.top - 12} opacity={enter}>
+    <Group
+      x={x}
+      y={y}
+      scale={scale}
+      rotation={tilt}
+      shadow={{ color: '#020704D8', blur: 32, offsetX: 0, offsetY: 14 }}
+    >
+      {/* Crisp hard drop shadow for tactile cutout separation */}
       <Rect
-        x={0}
-        y={0}
-        width={78}
-        height={58}
-        fill={isPaperScene ? COLORS.stampRed : COLORS.phosphor}
+        x={-cardW / 2 + 12}
+        y={-cardH / 2 + 14}
+        width={cardW}
+        height={cardH}
+        fill="#020704CC"
+      />
+
+      {/* Outer high-contrast rim so card pops cleanly over both dark CRT and light paper */}
+      <Rect
+        x={-cardW / 2 - 5}
+        y={-cardH / 2 - 5}
+        width={cardW + 10}
+        height={cardH + 10}
+        fill={isPaperScene ? '#FFFDF8' : '#051209'}
+      />
+
+      {/* Q.# left accent block */}
+      <Rect
+        x={-cardW / 2}
+        y={-cardH / 2}
+        width={badgeW}
+        height={cardH}
+        fill={accentColor}
       />
       <Text
-        x={39}
-        y={29}
+        x={-cardW / 2 + badgeW / 2}
+        y={0}
         anchorX={0.5}
         anchorY={0.5}
         fontFamily={FONTS.latin}
-        fontSize={28}
+        fontSize={54}
         fontWeight={700}
         color={isPaperScene ? '#FFFDF8' : '#051209'}
       >
         {`Q.${qIndex}`}
       </Text>
+
+      {/* Main question body block */}
       <Rect
-        x={78}
-        y={0}
-        width={boxW}
-        height={58}
-        fill={isPaperScene ? '#171C18F2' : '#0A1710EE'}
-        stroke={isPaperScene ? COLORS.ink : COLORS.phosphor}
-        strokeWidth={2}
+        x={-cardW / 2 + badgeW}
+        y={-cardH / 2}
+        width={bodyW}
+        height={cardH}
+        fill={isPaperScene ? '#141915FF' : '#09150EFF'}
+        stroke={accentColor}
+        strokeWidth={4}
       />
       <Text
-        x={100}
-        y={29}
+        x={-cardW / 2 + badgeW + 38}
+        y={0}
         anchorY={0.5}
         style={labelStyle}
-        color="#F4FAF6"
+        color="#F4FFF8"
       >
         {meta.qTag}
       </Text>
+
+      {/* Animated progress underline sweep */}
+      <Rect
+        x={-cardW / 2 + badgeW}
+        y={cardH / 2 - 9}
+        width={Math.max(4, bodyW * barSweep)}
+        height={9}
+        fill={accentColor}
+      />
     </Group>
   );
 }

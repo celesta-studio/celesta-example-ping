@@ -18,9 +18,16 @@ export const SAFE = {
 } as const;
 
 export const FONTS = {
+  /** Monospace for 1983 CRT terminals, ASCII packet diagrams, and C code listings */
   mono: ['IBM Plex Mono', 'Noto Sans JP'] as const,
-  sans: ['Noto Sans JP', 'Inter'] as const,
   latin: 'IBM Plex Mono',
+  /** Editorial Latin Serif for technical documents (RFC 792 prose, RFC 1208, Jargon File) */
+  docSerif: 'IBM Plex Serif',
+  docItalic: 'IBM Plex Serif Italic',
+  /** Cursive handwriting font for personal letters & Mike Muuss's personal essay */
+  cursive: 'Dancing Script',
+  /** Japanese sans-serif for subtitles, Q-cards, and Japanese headings */
+  sans: ['Noto Sans JP', 'Inter'] as const,
 } as const;
 
 export const COLORS = {

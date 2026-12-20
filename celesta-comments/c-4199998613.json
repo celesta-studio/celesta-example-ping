@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "c-4199998613",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s2",
+    "from": 213
+  },
+  "lastSeen": {
+    "frame": 449,
+    "chapterName": "Q. そもそも ping って？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:39:24Z",
+  "body": "DebugOverlay 消してよいと思う",
+  "resolved": {
+    "by": "MOCHIZUKI Kanon",
+    "at": "2026-12-20T18:50:44Z"
+  },
+  "replies": [
+    {
+      "id": "r-835580ed23",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:50:45Z",
+      "body": "film.tsx から <DebugOverlay /> と @celesta.studio/debug のインポートを削除しました。"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "c-23bd7e11dc",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s6",
+    "from": 104,
+    "point": {
+      "x": 0.197,
+      "y": 0.105
+    }
+  },
+  "lastSeen": {
+    "frame": 3258,
+    "chapterName": "Q. 動詞にもなった？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:44:55Z",
+  "body": "これは人間に検知外にあるので見られ無さそう。シーンを挟むなり真ん中に一瞬出るようになりするようにしたい。",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T18:50:45Z"
+  },
+  "replies": [
+    {
+      "id": "r-e30a65b295",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:50:45Z",
+      "body": "各 Q シーン（S2〜S6）の冒頭約1秒間、画面中央（x=540, y=780）に大判の Q. カードが立体枠＋ドロップシャドウ付きで飛び出して視線を捉え、その後左上コーナーへスムーズに縮小ドックする演出へ変更しました。"
+    }
+  ]
+}

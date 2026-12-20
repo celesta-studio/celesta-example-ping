@@ -14,29 +14,28 @@ import { CrtBackdrop, TerminalCursorLine } from '../components/TerminalPrimitive
 import type { CueFrames } from '../sfx';
 import { COLORS, FONTS, FPS, HEIGHT, SAFE, WIDTH } from '../theme';
 
-const RFC792_EXCERPT = [
-  'Network Working Group                       J. Postel',
-  'Request for Comments: 792                         ISI',
-  '                                       September 1981',
-  '',
-  '     INTERNET CONTROL MESSAGE PROTOCOL',
-  '        DARPA INTERNET PROGRAM',
-  '         PROTOCOL SPECIFICATION',
-  '',
-  'Echo or Echo Reply Message',
-  '  0                   1                   2',
-  '  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0',
-  ' +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+',
-  ' |   Type (8/0)  |    Code (0)   | Checksum |',
-  ' +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+',
-  ' |          Identifier           | Sequence |',
-  ' +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+',
-  '  Type:',
-  '    8 for echo message;',
-  '    0 for echo reply message.',
-  '  Description:',
-  '    The data received in the echo message',
-  '    must be returned in the echo reply.',
+const RFC792_EXCERPT: readonly { text: string; kind: 'doc' | 'title' | 'diagram' | 'highlight' }[] = [
+  { text: 'Network Working Group — J. Postel (ISI)', kind: 'doc' },
+  { text: 'Request for Comments: 792   |   September 1981', kind: 'doc' },
+  { text: '', kind: 'doc' },
+  { text: 'INTERNET CONTROL MESSAGE PROTOCOL', kind: 'title' },
+  { text: 'DARPA Internet Program Protocol Specification', kind: 'doc' },
+  { text: '', kind: 'doc' },
+  { text: 'Echo or Echo Reply Message', kind: 'title' },
+  { text: '  0                   1                   2', kind: 'diagram' },
+  { text: '  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0', kind: 'diagram' },
+  { text: ' +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+', kind: 'diagram' },
+  { text: ' |   Type (8/0)  |    Code (0)   | Checksum |', kind: 'diagram' },
+  { text: ' +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+', kind: 'diagram' },
+  { text: ' |          Identifier           | Sequence |', kind: 'diagram' },
+  { text: ' +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+', kind: 'diagram' },
+  { text: '', kind: 'doc' },
+  { text: 'Type:', kind: 'highlight' },
+  { text: '  8 for echo message;', kind: 'highlight' },
+  { text: '  0 for echo reply message.', kind: 'highlight' },
+  { text: 'Description:', kind: 'title' },
+  { text: '  The data received in the echo message', kind: 'doc' },
+  { text: '  must be returned in the echo reply.', kind: 'doc' },
 ];
 
 export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
@@ -590,7 +589,7 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
               </Group>
             )}
 
-            {/* RFC 792 Typeset Monospace Sheet */}
+            {/* RFC 792 Technical Document Sheet (Serif prose + Monospace ASCII packet diagram) */}
             <Group y={104}>
               <Rect
                 width={SAFE.width}
@@ -604,8 +603,8 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
                 x={22}
                 y={25}
                 anchorY={0.5}
-                fontFamily={FONTS.latin}
-                fontSize={20}
+                fontFamily={FONTS.docSerif}
+                fontSize={21}
                 fontWeight={700}
                 color="#E8F5EC"
               >
@@ -614,13 +613,12 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
 
               <Group y={64} clip={{ width: SAFE.width, height: 816 }}>
                 <Group y={20 + rfcScrollY}>
-                  {RFC792_EXCERPT.map((line, i) => {
-                    const isHighlight =
-                      line.includes('Type:') ||
-                      line.includes('8 for echo') ||
-                      line.includes('0 for echo');
+                  {RFC792_EXCERPT.map((item, i) => {
+                    const isDiagram = item.kind === 'diagram';
+                    const isHighlight = item.kind === 'highlight';
+                    const isTitle = item.kind === 'title';
                     return (
-                      <Group key={`${i}_${line}`} y={i * 36}>
+                      <Group key={`${i}_${item.text}`} y={i * 36}>
                         {isHighlight && (
                           <Rect
                             x={22}
@@ -631,14 +629,14 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
                           />
                         )}
                         <Text
-                          x={34}
+                          x={36}
                           y={0}
-                          fontFamily={FONTS.latin}
-                          fontSize={22}
-                          fontWeight={isHighlight || line.includes('Echo') ? 700 : 400}
+                          fontFamily={isDiagram ? FONTS.latin : FONTS.docSerif}
+                          fontSize={isDiagram ? 21 : isTitle ? 24 : 23}
+                          fontWeight={isHighlight || isTitle ? 700 : 400}
                           color={COLORS.ink}
                         >
-                          {line}
+                          {item.text}
                         </Text>
                       </Group>
                     );

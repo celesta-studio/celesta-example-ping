@@ -1,4 +1,4 @@
-/* Monospace font for 1983 terminal, RFC documents, and fanfold code listings. */
+/* Monospace font for 1983 terminal, ASCII diagrams, and C code listings. */
 @font-face {
   font-family: 'IBM Plex Mono';
   src: url('IBMPlexMono-Regular.ttf') format('truetype');
@@ -14,6 +14,38 @@
 @font-face {
   font-family: 'IBM Plex Mono';
   src: url('IBMPlexMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+}
+
+/* Editorial Latin Serif for technical documents (RFC 792 prose, RFC 1208, Jargon File). */
+@font-face {
+  font-family: 'IBM Plex Serif';
+  src: url('IBMPlexSerif-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'IBM Plex Serif';
+  src: url('IBMPlexSerif-Bold.ttf') format('truetype');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'IBM Plex Serif Italic';
+  src: url('IBMPlexSerif-Italic.ttf') format('truetype');
+  font-weight: 400;
+}
+
+/* Cursive / Handwriting font for personal letters and Mike Muuss's personal essay. */
+@font-face {
+  font-family: 'Dancing Script';
+  src: url('DancingScript-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: 'Dancing Script';
+  src: url('DancingScript-Bold.ttf') format('truetype');
   font-weight: 700;
 }
 

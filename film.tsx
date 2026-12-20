@@ -1,5 +1,4 @@
 import { matchVoiceLevels, planDialogue } from '@celesta.studio/character';
-import { DebugOverlay } from '@celesta.studio/debug';
 import {
   Assets,
   Audio,
@@ -217,9 +216,6 @@ export default function Film() {
 
       {/* Procedural SFX timed directly from cues */}
       <ScoreAudio score={score} volume={0.85} />
-
-      {/* Preview / --debug-guides vertical-social safe area overlay */}
-      <DebugOverlay safeArea="vertical-social" />
     </Composition>
   );
 }

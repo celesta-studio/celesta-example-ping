@@ -74,12 +74,12 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
     extrapolateRight: 'clamp',
   });
 
-  // Exact font metrics for zero-misalignment highlighter & underline!
-  const rfcQuoteStyle = { fontFamily: FONTS.latin, fontSize: 25, fontWeight: 700 } as const;
+  // Exact font metrics for zero-misalignment highlighter (RFC 1208 Serif) & underline (Mike Muuss Cursive)!
+  const rfcQuoteStyle = { fontFamily: FONTS.docSerif, fontSize: 28, fontWeight: 700 } as const;
   const rfcLine1M = useTextMetrics('Packet internet', rfcQuoteStyle);
   const rfcLine2M = useTextMetrics('groper.', rfcQuoteStyle);
 
-  const muussQuoteStyle = { fontFamily: FONTS.latin, fontSize: 26, fontWeight: 700 } as const;
+  const muussQuoteStyle = { fontFamily: FONTS.cursive, fontSize: 42, fontWeight: 700 } as const;
   const muussLine1M = useTextMetrics('“perhaps we\'re', muussQuoteStyle);
   const muussLine2M = useTextMetrics('both right.”', muussQuoteStyle);
 
@@ -155,8 +155,8 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
             x={20}
             y={24}
             anchorY={0.5}
-            fontFamily={FONTS.latin}
-            fontSize={19}
+            fontFamily={FONTS.docSerif}
+            fontSize={20}
             fontWeight={700}
             color={COLORS.phosphor}
           >
@@ -166,21 +166,23 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           <Text
             x={24}
             y={72}
-            fontFamily={FONTS.latin}
-            fontSize={18}
-            fontWeight={700}
+            fontFamily={FONTS.docItalic}
+            fontSize={21}
+            fontWeight={400}
             color={COLORS.inkMuted}
           >
             A Glossary of Networking Terms
           </Text>
-          <Line x1={24} y1={104} x2={cardW - 24} y2={104} stroke="#B8B2A2" strokeWidth={1.5} />
+          <Line x1={24} y1={106} x2={cardW - 24} y2={106} stroke="#B8B2A2" strokeWidth={1.5} />
 
-          {/* Exact baseline-aligned rows + exact glyph-measured yellow highlighter! */}
+          {/* Code token "ping:" in Monospace; technical definition in Editorial Serif */}
           <Text
             x={24}
             y={144}
             anchorY="baseline"
-            style={rfcQuoteStyle}
+            fontFamily={FONTS.latin}
+            fontSize={24}
+            fontWeight={700}
             color={COLORS.ink}
           >
             ping:
@@ -190,7 +192,7 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           {hlP > 0 && (
             <Rect
               x={18}
-              y={184 + hlTopOffset}
+              y={186 + hlTopOffset}
               width={Math.max(4, hl1W * Math.min(1, hlP / 0.65))}
               height={hlH}
               fill={COLORS.highlighter}
@@ -198,7 +200,7 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           )}
           <Text
             x={24}
-            y={184}
+            y={186}
             anchorY="baseline"
             style={rfcQuoteStyle}
             color={COLORS.ink}
@@ -210,7 +212,7 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           {hlP > 0.45 && (
             <Rect
               x={18}
-              y={224 + hlTopOffset}
+              y={228 + hlTopOffset}
               width={Math.max(4, hl2W * Math.min(1, (hlP - 0.45) / 0.55))}
               height={hlH}
               fill={COLORS.highlighter}
@@ -218,7 +220,7 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           )}
           <Text
             x={24}
-            y={224}
+            y={228}
             anchorY="baseline"
             style={rfcQuoteStyle}
             color={COLORS.ink}
@@ -228,13 +230,13 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
 
           <Text
             x={24}
-            y={256}
+            y={258}
             maxWidth={cardW - 48}
-            fontFamily={FONTS.latin}
-            fontSize={18}
+            fontFamily={FONTS.docSerif}
+            fontSize={20}
             fontWeight={400}
             color={COLORS.inkMuted}
-            style={{ lineHeight: 28 }}
+            style={{ lineHeight: 29 }}
           >
             A program used to test reachability of destinations by sending them an ICMP echo request...
           </Text>
@@ -254,7 +256,7 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           </Text>
         </Group>
 
-        {/* RIGHT CARD: Mike Muuss's Essay */}
+        {/* RIGHT CARD: Mike Muuss's Personal Account (Letter / Stationery style with Cursive font) */}
         <Group
           x={rightX}
           y={rightY}
@@ -262,49 +264,63 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           opacity={enterR}
         >
           <Rect x={8} y={10} width={cardW} height={cardH} fill="#00000080" />
-          <Rect width={cardW} height={cardH} fill="#ECE9DE" stroke="#8C998E" strokeWidth={2} />
+          <Rect width={cardW} height={cardH} fill="#F7F0DF" stroke="#B7A88C" strokeWidth={2} />
           <Rect width={cardW} height={48} fill="#143322" />
           <Text
             x={20}
             y={24}
             anchorY={0.5}
-            fontFamily={FONTS.latin}
-            fontSize={19}
+            fontFamily={FONTS.docSerif}
+            fontSize={20}
             fontWeight={700}
             color={COLORS.phosphorBright}
           >
-            MIKE MUUSS // PING STORY
+            Mike Muuss — Personal Note
           </Text>
+
+          {/* Faint stationery ruling lines */}
+          {[156, 198, 240, 294, 344].map((ry) => (
+            <Line
+              key={`rule_${ry}`}
+              x1={24}
+              y1={ry}
+              x2={cardW - 24}
+              y2={ry}
+              stroke="#DDD2BC"
+              strokeWidth={1}
+            />
+          ))}
 
           <Text
             x={24}
-            y={72}
-            fontFamily={FONTS.latin}
-            fontSize={18}
-            fontWeight={700}
+            y={70}
+            fontFamily={FONTS.docItalic}
+            fontSize={20}
+            fontWeight={400}
             color={COLORS.inkMuted}
           >
             The Story of the PING Program
           </Text>
-          <Line x1={24} y1={104} x2={cardW - 24} y2={104} stroke="#B8B2A2" strokeWidth={1.5} />
+          <Line x1={24} y1={104} x2={cardW - 24} y2={104} stroke="#C2B59B" strokeWidth={1.5} />
 
+          {/* Personal account body in Cursive (Dancing Script) */}
           <Text
             x={24}
-            y={124}
+            y={122}
             maxWidth={cardW - 48}
-            fontFamily={FONTS.latin}
-            fontSize={20}
-            fontWeight={400}
+            fontFamily={FONTS.cursive}
+            fontSize={29}
+            fontWeight={600}
             color={COLORS.inkMuted}
-            style={{ lineHeight: 32 }}
+            style={{ lineHeight: 40 }}
           >
             I've heard second-hand that Dave Mills offered this expansion...
           </Text>
 
-          {/* Exact baseline-aligned quote + measured red ink underline */}
+          {/* Exact baseline-aligned cursive quote + measured red ink underline */}
           <Text
             x={24}
-            y={274}
+            y={284}
             anchorY="baseline"
             style={muussQuoteStyle}
             color={COLORS.ink}
@@ -314,9 +330,9 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           {ulP > 0 && (
             <Line
               x1={24}
-              y1={284}
+              y1={296}
               x2={24 + Math.ceil(muussLine1M.width) * Math.min(1, ulP / 0.55)}
-              y2={284}
+              y2={296}
               stroke={COLORS.stampRed}
               strokeWidth={6}
             />
@@ -324,7 +340,7 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
 
           <Text
             x={24}
-            y={316}
+            y={334}
             anchorY="baseline"
             style={muussQuoteStyle}
             color={COLORS.ink}
@@ -334,13 +350,26 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
           {ulP > 0.45 && (
             <Line
               x1={24}
-              y1={326}
+              y1={346}
               x2={24 + Math.ceil(muussLine2M.width) * Math.min(1, (ulP - 0.45) / 0.55)}
-              y2={326}
+              y2={346}
               stroke={COLORS.stampRed}
               strokeWidth={6}
             />
           )}
+
+          <Text
+            x={cardW - 26}
+            y={374}
+            anchorX={1}
+            anchorY="baseline"
+            fontFamily={FONTS.cursive}
+            fontSize={24}
+            fontWeight={700}
+            color={COLORS.inkMuted}
+          >
+            — Mike Muuss
+          </Text>
 
           <Rect x={24} y={398} width={cardW - 48} height={56} fill={COLORS.stampRed} />
           <Text

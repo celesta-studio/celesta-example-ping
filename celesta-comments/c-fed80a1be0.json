@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "c-fed80a1be0",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s6",
+    "from": 313
+  },
+  "lastSeen": {
+    "frame": 3467,
+    "chapterName": "Q. 動詞にもなった？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:42:00Z",
+  "body": "技術文書は一般的な欧文フォントで、手紙は筆記体フォントで、コードは等幅フォントで書きたい。",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T18:50:45Z"
+  },
+  "replies": [
+    {
+      "id": "r-1477d69363",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T18:50:45Z",
+      "body": "用途別に欧文フォントを分離しました：技術文書（RFC 792 本文・RFC 1208 用語集・Jargon File）は IBM Plex Serif / Italic、手紙・本人の手記（S5 の Mike Muuss 記事・引用・署名）は筆記体 Dancing Script、コード・端末・ASCII パケット図は等幅 IBM Plex Mono に統一しています（OFL 1.1 ライセンスを assets/ATTRIBUTIONS.md へ追記済み）。"
+    }
+  ]
+}

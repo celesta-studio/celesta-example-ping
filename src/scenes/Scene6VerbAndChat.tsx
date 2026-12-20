@@ -55,11 +55,11 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
     extrapolateRight: 'clamp',
   });
 
-  // Exact glyph metrics for highlighter & underline alignment
-  const verbStyle = { fontFamily: FONTS.latin, fontSize: 28, fontWeight: 700 } as const;
+  // Exact glyph metrics for Editorial Serif highlighter & underline alignment
+  const verbStyle = { fontFamily: FONTS.docSerif, fontSize: 32, fontWeight: 700 } as const;
   const verbM = useTextMetrics('The term is used as a verb:', verbStyle);
 
-  const jargonStyle = { fontFamily: FONTS.latin, fontSize: 26, fontWeight: 700 } as const;
+  const jargonStyle = { fontFamily: FONTS.docSerif, fontSize: 30, fontWeight: 700 } as const;
   const jargonLeadM = useTextMetrics('3. ', jargonStyle);
   const jargonTargetM = useTextMetrics('to get the attention of', jargonStyle);
 
@@ -115,8 +115,8 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
               x={22}
               y={25}
               anchorY={0.5}
-              fontFamily={FONTS.latin}
-              fontSize={20}
+              fontFamily={FONTS.docSerif}
+              fontSize={21}
               fontWeight={700}
               color={COLORS.phosphor}
             >
@@ -129,14 +129,17 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
                   x={28}
                   y={0}
                   maxWidth={SAFE.width - 56}
-                  fontFamily={FONTS.latin}
-                  fontSize={22}
+                  fontFamily={FONTS.docSerif}
+                  fontSize={24}
                   fontWeight={400}
                   color={COLORS.inkMuted}
-                  style={{ lineHeight: 36 }}
+                  style={{ lineHeight: 38 }}
                 >
+                  <Span fontFamily={FONTS.latin} fontWeight={700} color={COLORS.ink}>
+                    ping:
+                  </Span>
                   {
-                    'ping: Packet internet groper. A program used to test reachability of destinations by sending them an ICMP echo request and waiting for a reply.'
+                    ' Packet internet groper. A program used to test reachability of destinations by sending them an ICMP echo request and waiting for a reply.'
                   }
                 </Text>
 
@@ -171,15 +174,15 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
                   />
                   <Text
                     x={46}
-                    y={26}
+                    y={24}
                     maxWidth={SAFE.width - 92}
-                    fontFamily={FONTS.latin}
-                    fontSize={31}
+                    fontFamily={FONTS.docSerif}
+                    fontSize={34}
                     fontWeight={700}
                     color={COLORS.phosphorBright}
-                    style={{ lineHeight: 44 }}
+                    style={{ lineHeight: 46 }}
                   >
-                    “<Span color={COLORS.terminalAmber}>Ping</Span> host X to see{'\n'}if it is up!”
+                    “<Span fontFamily={FONTS.latin} color={COLORS.terminalAmber}>Ping</Span> host X to see{'\n'}if it is up!”
                   </Text>
                   <Line
                     x1={46}
@@ -292,7 +295,7 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
               「ちょっと声をかける・通知する」ニュアンスへ
             </Text>
 
-            {/* The Jargon File Typeset Entry */}
+            {/* The Jargon File Typeset Entry (Editorial Serif dictionary layout) */}
             <Group y={336}>
               <Rect width={SAFE.width} height={416} fill="#F3EFE2" stroke="#9EA698" strokeWidth={2} />
               <Rect width={SAFE.width} height={50} fill="#18221B" />
@@ -300,32 +303,35 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
                 x={22}
                 y={25}
                 anchorY={0.5}
-                fontFamily={FONTS.latin}
-                fontSize={20}
+                fontFamily={FONTS.docSerif}
+                fontSize={21}
                 fontWeight={700}
                 color={COLORS.terminalAmber}
               >
-                THE JARGON FILE — “ping” (ENTRY)
+                THE JARGON FILE — “ping” (Entry)
               </Text>
 
               <Text
                 x={30}
-                y={80}
+                y={78}
                 fontFamily={FONTS.latin}
-                fontSize={22}
+                fontSize={25}
                 fontWeight={700}
                 color={COLORS.ink}
               >
-                ping /v./
+                ping{' '}
+                <Span fontFamily={FONTS.docItalic} fontWeight={400} color={COLORS.inkMuted}>
+                  /v./
+                </Span>
               </Text>
 
-              {/* Exact baseline-aligned lines + measured red underline */}
-              <Text x={30} y={144} anchorY="baseline" style={jargonStyle} color={COLORS.ink}>
+              {/* Exact baseline-aligned Editorial Serif lines + measured red underline */}
+              <Text x={30} y={146} anchorY="baseline" style={jargonStyle} color={COLORS.ink}>
                 3. To send a brief message
               </Text>
               <Text
                 x={30 + Math.ceil(jargonLeadM.width)}
-                y={188}
+                y={192}
                 anchorY="baseline"
                 style={jargonStyle}
                 color={COLORS.ink}
@@ -335,16 +341,16 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
               {jargonUlP > 0 && (
                 <Line
                   x1={30 + Math.ceil(jargonLeadM.width)}
-                  y1={198}
+                  y1={202}
                   x2={30 + Math.ceil(jargonLeadM.width) + Math.ceil(jargonTargetM.width) * jargonUlP}
-                  y2={198}
+                  y2={202}
                   stroke={COLORS.stampRed}
                   strokeWidth={7}
                 />
               )}
               <Text
                 x={30 + Math.ceil(jargonLeadM.width)}
-                y={232}
+                y={238}
                 anchorY="baseline"
                 style={jargonStyle}
                 color={COLORS.ink}

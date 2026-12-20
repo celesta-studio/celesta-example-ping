@@ -27,6 +27,8 @@
 | ファミリー | ファイル | 著作権者 | ライセンス | ライセンスファイル |
 | --- | --- | --- | --- | --- |
 | IBM Plex Mono | `fonts/IBMPlexMono-Regular.ttf`, `SemiBold.ttf`, `Bold.ttf` | Copyright © 2017 IBM Corp. | SIL Open Font License 1.1 | `fonts/IBMPlexMono-OFL.txt` |
+| IBM Plex Serif | `fonts/IBMPlexSerif-Regular.ttf`, `Bold.ttf`, `Italic.ttf` | Copyright © 2020 IBM Corp. | SIL Open Font License 1.1 | `fonts/IBMPlexSerif-OFL.txt` |
+| Dancing Script | `fonts/DancingScript-SemiBold.ttf`, `Bold.ttf` | Copyright 2019 The Dancing Script Project Authors (Impallari Type) | SIL Open Font License 1.1 | `fonts/DancingScript-OFL.txt` |
 | Noto Sans JP (Noto Sans CJK JP) | `fonts/NotoSansJP-Medium.otf`, `Bold.otf`, `Black.otf` | Copyright 2014–2023 The Noto Project Authors (Google / Adobe) | SIL Open Font License 1.1 | `fonts/NotoSansJP-OFL.txt` |
 | Inter | `fonts/Inter-Regular.woff2` | Copyright 2020 The Inter Project Authors | SIL Open Font License 1.1 | `fonts/OFL.txt` |
 
