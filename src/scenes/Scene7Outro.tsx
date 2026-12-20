@@ -3,13 +3,15 @@ import {
   Easings,
   Group,
   Rect,
+  Span,
   Text,
   interpolate,
   keyframes,
+  spring,
   useCurrentFrame,
 } from '@celesta.studio/react';
 import { Circle, Line, Polyline } from '@celesta.studio/shapes';
-import { CrtBackdrop, TerminalCursorLine } from '../components/TerminalPrimitives';
+import { DraftingBackdrop, TerminalCursorLine } from '../components/TerminalPrimitives';
 import { S7_LOOP_COMMAND, type CueFrames } from '../sfx';
 import { COLORS, FONTS, FPS, HEIGHT, SAFE, WIDTH, opticalCenterX } from '../theme';
 
@@ -81,13 +83,42 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
     extrapolateRight: 'clamp',
   });
 
+  const outroAge = Math.max(0, frame - outroTermLocal);
   const typedLoopChars =
-    frame < outroTermLocal + 10
+    frame < outroTermLocal + 8
       ? 0
-      : Math.min(S7_LOOP_COMMAND.length, Math.floor((frame - (outroTermLocal + 10)) / 3));
+      : Math.min(S7_LOOP_COMMAND.length, Math.floor((frame - (outroTermLocal + 8)) / 2.5));
   const typedLoopText = S7_LOOP_COMMAND.slice(0, typedLoopChars);
-  const outroEchoReady = frame >= outroTermLocal + 10 + S7_LOOP_COMMAND.length * 3 + 6;
+  const outroEchoReady = frame >= outroTermLocal + 8 + Math.ceil(S7_LOOP_COMMAND.length * 2.5) + 4;
+  const outroSeq2Ready = frame >= outroTermLocal + 8 + Math.ceil(S7_LOOP_COMMAND.length * 2.5) + 28;
   const speakerBounce = cyclePhase >= 0 ? 1 + Math.max(0, 1 - cyclePhase * 3.5) * 0.2 : 1;
+
+  // Finale kinetic animations (staggered spring punches, expanding sonar halo, equalizer bars!)
+  const line1Pop = spring({
+    frame: Math.max(0, outroAge - 4),
+    fps: FPS,
+    config: { stiffness: 360, damping: 24, mass: 0.8 },
+  });
+  const line2Pop = spring({
+    frame: Math.max(0, outroAge - 14),
+    fps: FPS,
+    config: { stiffness: 380, damping: 20, mass: 0.75 },
+  });
+  const finaleUnderlineP = interpolate(outroAge, [16, 36], [0, 1], {
+    easing: Easings.easeInOutExpo,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const ctaPop = spring({
+    frame: Math.max(0, outroAge - 24),
+    fps: FPS,
+    config: { stiffness: 340, damping: 24, mass: 0.85 },
+  });
+  const outroRing1 = ((outroAge % 48) / 48);
+  const outroRing2 = (((outroAge + 24) % 48) / 48);
+  const outroEqBars = [0, 1, 2, 3, 4, 5, 6, 7].map(
+    (b) => 6 + Math.abs(Math.sin(frame * 0.24 + b * 0.85)) * 18,
+  );
 
   const floorW = SAFE.width;
   const floorH = 684;
@@ -98,30 +129,26 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
   const faultX = 730;
   const faultY = 250;
 
-  // Dynamic camera: establishes blueprint -> pushes into speaker -> tracks walking admin -> snaps tight onto LAB B fault -> pulls out for payoff & outro terminal!
+  // Dynamic camera: establishes blueprint -> pushes into speaker -> tracks walking admin -> snaps onto LAB B fault -> bold punch-in on finale!
   const cam = keyframes(
     frame,
     [
       { frame: 0, value: { x: SAFE.cx, y: floorOriginY + 380, zoom: 1.0, rotation: 0 } },
-      // Push in onto stereo speaker as 1 Hz pings start
       {
         frame: Math.max(18, floorStartLocal + 20),
         value: { x: floorOriginX + 280, y: floorOriginY + 290, zoom: 1.24, rotation: -0.8 },
         easing: Easings.easeOutExpo,
       },
-      // Pan across hallway tracking the walking admin checking Ethernet cables
       {
         frame: Math.max(floorStartLocal + 30, Math.round((floorStartLocal + faultLocal) * 0.55)),
         value: { x: floorOriginX + 470, y: floorOriginY + 410, zoom: 1.28, rotation: 0.5 },
         easing: Easings.easeInOutSine,
       },
-      // Hard snap zoom onto the faulty LAB B connector when sound stops!
       {
         frame: faultLocal + 10,
         value: { x: floorOriginX + faultX - 40, y: floorOriginY + faultY + 60, zoom: 1.46, rotation: 1.2 },
         easing: Easings.easeOutExpo,
       },
-      // Pull out cleanly for payoff banner & moral
       {
         frame: Math.max(faultLocal + 18, payoffLocal + 14),
         value: { x: SAFE.cx, y: floorOriginY + 460, zoom: 1.04, rotation: -0.3 },
@@ -132,11 +159,16 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
         value: { x: SAFE.cx, y: floorOriginY + 560, zoom: 1.06, rotation: 0 },
         easing: Easings.easeInOutCubic,
       },
-      // Smoothly frame closing CRT terminal (aligned with S1 frame 0 for loop!)
+      // Finale energetic punch-in then smooth settle to align with Frame 0 loop!
       {
         frame: Math.max(moralLocal + 20, outroTermLocal + 18),
-        value: { x: WIDTH / 2, y: HEIGHT / 2 - 20, zoom: 1.02, rotation: 0 },
-        easing: Easings.easeInOutExpo,
+        value: { x: WIDTH / 2, y: HEIGHT / 2 - 40, zoom: 1.08, rotation: -0.5 },
+        easing: Easings.easeOutExpo,
+      },
+      {
+        frame: Math.min(dur - 12, outroTermLocal + 60),
+        value: { x: WIDTH / 2, y: HEIGHT / 2 - 18, zoom: 1.04, rotation: 0.3 },
+        easing: Easings.easeInOutSine,
       },
       {
         frame: dur,
@@ -153,13 +185,17 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
 
   return (
     <Group>
-      <CrtBackdrop scanlineOpacity={0.22} />
+      {/* 1983 Engineering Drafting Table with yellow coax Ethernet coil & compass */}
+      <DraftingBackdrop dimOpacity={0.22} />
 
       <Camera x={cam.x} y={cam.y} zoom={cam.zoom} rotation={cam.rotation}>
         {/* PART 1: Top-down Office Architectural Floorplan */}
         {showPart1 && (
           <Group x={floorOriginX} y={floorOriginY} opacity={floorEnter}>
-            <Rect width={floorW} height={48} fill="#112A1B" stroke={COLORS.crtBorder} strokeWidth={2} />
+            {/* Physical paper/blueprint shadow on drafting mat */}
+            <Rect x={10} y={12} width={floorW} height={floorH + 48} fill="#020705A0" />
+
+            <Rect width={floorW} height={48} fill="#112A1BF5" stroke={COLORS.crtBorder} strokeWidth={2} />
             <Text
               x={22}
               y={24}
@@ -188,7 +224,7 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
               <Rect
                 width={floorW}
                 height={floorH}
-                fill="#071610"
+                fill="#071610F0"
                 stroke={COLORS.crtBorder}
                 strokeWidth={2}
               />
@@ -221,7 +257,7 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
                 MAIN HALLWAY
               </Text>
 
-              {/* Ethernet Bus Cable with live flowing signal dashes while active */}
+              {/* Ethernet Bus Cable with live flowing signal dashes */}
               <Polyline
                 points={[
                   [80, 294],
@@ -273,7 +309,7 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
                 />
               ))}
 
-              {/* Central Stereo Speaker pulsing cleanly on every 1 Hz ping */}
+              {/* Central Stereo Speaker pulsing on every 1 Hz ping */}
               <Group x={speakerX} y={speakerY} scale={speakerBounce}>
                 <Rect
                   x={-34}
@@ -347,7 +383,7 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
                 </Group>
               )}
 
-              {/* Moving Admin Marker Dot with cable-shake activity ring & solid label chip */}
+              {/* Moving Admin Marker Dot with cable-shake activity ring */}
               <Group x={adminX} y={adminY + jiggleY}>
                 {isBroadcasting && (
                   <Circle
@@ -454,10 +490,11 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
         {/* Moral Big Caption: 名前が先、使い方があと */}
         {showMoral && (
           <Group x={SAFE.left} y={SAFE.top + 894} opacity={moralP}>
+            <Rect x={8} y={10} width={SAFE.width} height={150} fill="#020705A0" />
             <Rect
               width={SAFE.width}
               height={150}
-              fill="#0A1B11F5"
+              fill="#0A1B11F8"
               stroke={COLORS.terminalAmber}
               strokeWidth={4}
             />
@@ -478,110 +515,295 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
           </Group>
         )}
 
-        {/* LOOP-BACK OUTRO CUT: Slides cleanly over Part 1 with zero-jitter cursor! */}
+        {/* GRAND FINALE: Radiating Sonar Halo + High-Impact Terminal + Interactive BBS Comment CTA */}
         {outroTermP > 0 && (
-          <Group
-            x={SAFE.left}
-            y={SAFE.top + 10 + interpolate(outroTermP, [0, 1], [120, 0])}
-            opacity={1}
-          >
-            <Rect
-              x={-80}
-              y={-180}
-              width={WIDTH}
-              height={HEIGHT}
-              fill="#060D08"
-              opacity={interpolate(outroTermP, [0, 0.5], [0, 1], { extrapolateRight: 'clamp' })}
-            />
-            <Rect
-              width={SAFE.width}
-              height={940}
-              fill="#07120BFF"
-              stroke={COLORS.crtBorder}
-              strokeWidth={3}
-            />
-            <Rect width={SAFE.width} height={46} fill="#112A1B" stroke={COLORS.crtBorder} strokeWidth={2} />
-            <Text
-              x={22}
-              y={23}
-              anchorY={0.5}
-              fontFamily={FONTS.latin}
-              fontSize={20}
-              fontWeight={700}
-              color={COLORS.phosphor}
-            >
-              4.2a BSD UNIX // TTY01 — BRL NETWORK LAB
-            </Text>
-
-            {/* Zero-jitter command prompt + live reply line bridging straight into Frame 0 loop */}
-            <TerminalCursorLine
-              x={30}
-              y={114}
-              text={typedLoopText}
-              fontSize={31}
-              color={COLORS.phosphorBright}
-              cursorColor={COLORS.phosphor}
-              cursorVisible={Math.floor(frame / 10) % 2 === 0}
-            />
-            {outroEchoReady && (
-              <Text
-                x={30}
-                y={146}
-                fontFamily={FONTS.latin}
-                fontSize={21}
-                fontWeight={600}
-                color={COLORS.phosphor}
-              >
-                PING example.com (93.184.216.34): 56 data bytes
-              </Text>
-            )}
-
-            {/* Closing summary + Comment CTA */}
-            <Group x={30} y={248}>
-              <Text
+          <Group>
+            {/* Dual expanding sonar radar rings radiating across the 1983 drafting table! */}
+            <Group x={SAFE.cx} y={SAFE.top + 520} opacity={outroTermP}>
+              <Circle
                 x={0}
                 y={0}
-                fontFamily={FONTS.sans}
-                fontSize={52}
-                fontWeight={900}
-                color={COLORS.terminalAmber}
-              >
-                名前が先、使い方があと。
-              </Text>
-              <Text
-                x={0}
-                y={104}
-                maxWidth={SAFE.width - 60}
-                fontFamily={FONTS.sans}
-                fontSize={36}
-                fontWeight={700}
-                color="#E8FFF0"
-                style={{ lineBreak: 'phrase', lineHeight: 54 }}
-              >
-                ほかにも「実は略語じゃない」言葉、{'\n'}コメントで教えてください！
-              </Text>
-            </Group>
-
-            {/* Required closing telop: 出典は概要欄に */}
-            <Group x={30} y={780}>
-              <Rect
-                width={SAFE.width - 60}
-                height={98}
-                fill="#0E2216"
-                stroke={COLORS.phosphor}
-                strokeWidth={2.5}
-              />
-              <Text
-                x={(SAFE.width - 60) / 2}
-                y={49}
                 anchorX={0.5}
                 anchorY={0.5}
-                fontFamily={FONTS.sans}
-                fontSize={36}
-                fontWeight={800}
-                color={COLORS.phosphorBright}
+                radius={140 + outroRing1 * 560}
+                stroke={COLORS.phosphor}
+                strokeWidth={5}
+                opacity={(1 - outroRing1) * 0.72}
+              />
+              <Circle
+                x={0}
+                y={0}
+                anchorX={0.5}
+                anchorY={0.5}
+                radius={140 + outroRing2 * 560}
+                stroke={COLORS.terminalAmber}
+                strokeWidth={3}
+                opacity={(1 - outroRing2) * 0.58}
+              />
+            </Group>
+
+            {/* Main Finale Terminal Card */}
+            <Group
+              x={SAFE.left}
+              y={SAFE.top + 10 + interpolate(outroTermP, [0, 1], [110, 0])}
+            >
+              {/* Deep offset shadow onto drafting mat */}
+              <Rect x={12} y={14} width={SAFE.width} height={1048} fill="#020705C8" />
+              {/* Outer phosphor glow frame */}
+              <Rect
+                x={-4}
+                y={-4}
+                width={SAFE.width + 8}
+                height={1056}
+                stroke={COLORS.phosphor}
+                strokeWidth={3}
+                opacity={0.75}
+              />
+              <Rect
+                width={SAFE.width}
+                height={1048}
+                fill="#07130CF5"
+                stroke={COLORS.phosphor}
+                strokeWidth={3}
+              />
+
+              {/* Top CRT Header Bar with animated equalizer */}
+              <Rect width={SAFE.width} height={50} fill="#112E1E" stroke={COLORS.crtBorder} strokeWidth={2} />
+              <Text
+                x={24}
+                y={25}
+                anchorY={0.5}
+                fontFamily={FONTS.latin}
+                fontSize={20}
+                fontWeight={700}
+                color={COLORS.phosphor}
               >
-                出典は概要欄に
+                4.2a BSD UNIX // TTY01 — PING ORIGIN ARCHIVE
+              </Text>
+              <Group x={SAFE.width - 130} y={25}>
+                {outroEqBars.map((h, i) => (
+                  <Rect
+                    key={`oeq_${i}`}
+                    x={i * 12}
+                    y={-h / 2}
+                    width={7}
+                    height={h}
+                    fill={i % 2 === 0 ? COLORS.phosphor : COLORS.terminalAmber}
+                  />
+                ))}
+              </Group>
+
+              {/* Zero-jitter loop-back terminal prompt + streaming reply lines */}
+              <TerminalCursorLine
+                x={30}
+                y={114}
+                text={typedLoopText}
+                fontSize={31}
+                color={COLORS.phosphorBright}
+                cursorColor={COLORS.phosphor}
+                cursorVisible={Math.floor(frame / 10) % 2 === 0}
+              />
+              {outroEchoReady && (
+                <Text
+                  x={30}
+                  y={144}
+                  fontFamily={FONTS.latin}
+                  fontSize={20}
+                  fontWeight={600}
+                  color={COLORS.phosphorMuted}
+                >
+                  PING example.com (93.184.216.34): 56 data bytes
+                </Text>
+              )}
+              {outroSeq2Ready && (
+                <Text
+                  x={30}
+                  y={176}
+                  fontFamily={FONTS.latin}
+                  fontSize={20}
+                  fontWeight={700}
+                  color={COLORS.phosphor}
+                >
+                  {'64 bytes from 93.184.216.34: icmp_seq=0 '}
+                  <Span color={COLORS.terminalAmber}>time=12.4 ms</Span>
+                </Text>
+              )}
+
+              <Line
+                x1={26}
+                y1={224}
+                x2={SAFE.width - 26}
+                y2={224}
+                stroke={COLORS.crtBorder}
+                strokeWidth={2}
+                dash={[10, 6]}
+                dashOffset={-frame * 1.4}
+              />
+
+              {/* HERO FINALE TYPOGRAPHY: Staggered spring punch + glowing amber accent */}
+              <Group x={34} y={260}>
+                <Group scale={0.88 + 0.12 * line1Pop} originX={0} originY={36}>
+                  <Rect x={0} y={8} width={10} height={56} fill={COLORS.phosphor} />
+                  <Text
+                    x={26}
+                    y={0}
+                    fontFamily={FONTS.sans}
+                    fontSize={56}
+                    fontWeight={900}
+                    color="#F4FFF8"
+                  >
+                    名前が先、
+                  </Text>
+                </Group>
+
+                <Group y={84} scale={0.84 + 0.16 * line2Pop} originX={0} originY={44}>
+                  <Text
+                    x={0}
+                    y={0}
+                    fontFamily={FONTS.sans}
+                    fontSize={74}
+                    fontWeight={900}
+                    color={COLORS.terminalAmber}
+                  >
+                    使い方があと。
+                  </Text>
+                  {/* Sweeping double underline */}
+                  <Rect
+                    x={0}
+                    y={96}
+                    width={Math.max(8, 540 * finaleUnderlineP)}
+                    height={10}
+                    fill={COLORS.phosphor}
+                  />
+                  <Rect
+                    x={0}
+                    y={112}
+                    width={Math.max(4, 340 * finaleUnderlineP)}
+                    height={4}
+                    fill={COLORS.terminalAmber}
+                  />
+                </Group>
+              </Group>
+
+              {/* INTERACTIVE BBS-STYLE COMMENT CTA CARD */}
+              <Group
+                x={30}
+                y={516 + (1 - ctaPop) * 32}
+                scale={0.92 + 0.08 * ctaPop}
+                originX={(SAFE.width - 60) / 2}
+                originY={124}
+              >
+                <Rect
+                  width={SAFE.width - 60}
+                  height={264}
+                  fill="#0E2418F5"
+                  stroke={COLORS.terminalAmber}
+                  strokeWidth={3}
+                />
+                <Rect width={SAFE.width - 60} height={44} fill="#261F0B" />
+                <Circle
+                  x={26}
+                  y={22}
+                  anchorX={0.5}
+                  anchorY={0.5}
+                  radius={7}
+                  fill={COLORS.terminalAmber}
+                />
+                <Text
+                  x={48}
+                  y={22}
+                  anchorY={0.5}
+                  fontFamily={FONTS.latin}
+                  fontSize={20}
+                  fontWeight={700}
+                  color={COLORS.terminalAmber}
+                >
+                  &gt;&gt; COMMENT // NEXT EPISODE REQUEST
+                </Text>
+
+                <Text
+                  x={28}
+                  y={70}
+                  maxWidth={SAFE.width - 116}
+                  fontFamily={FONTS.sans}
+                  fontSize={36}
+                  fontWeight={900}
+                  color="#F4FFF8"
+                  style={{ lineBreak: 'phrase', lineHeight: 54 }}
+                >
+                  ほかにも<Span color={COLORS.terminalAmber}>「実は略語じゃない」</Span>言葉、{'\n'}コメントで教えてください！
+                </Text>
+
+                {/* Animated reply prompt bar inside CTA */}
+                <Rect
+                  x={28}
+                  y={196}
+                  width={SAFE.width - 116}
+                  height={44}
+                  fill="#06120B"
+                  stroke={COLORS.crtBorder}
+                  strokeWidth={2}
+                />
+                <Text
+                  x={46}
+                  y={218}
+                  anchorY={0.5}
+                  fontFamily={FONTS.latin}
+                  fontSize={22}
+                  fontWeight={700}
+                  color={COLORS.phosphor}
+                >
+                  &gt; reply: waiting for your comment...
+                </Text>
+                {[0, 1, 2].map((d) => (
+                  <Rect
+                    key={`cd_${d}`}
+                    x={SAFE.width - 178 + d * 22}
+                    y={212 + Math.sin(frame * 0.35 + d * 1.0) * 5}
+                    width={10}
+                    height={10}
+                    fill={COLORS.terminalAmber}
+                  />
+                ))}
+              </Group>
+
+              {/* REQUIRED CLOSING TELOP: 出典は概要欄に */}
+              <Group x={30} y={838}>
+                <Rect
+                  width={SAFE.width - 60}
+                  height={104}
+                  fill="#102C1CF5"
+                  stroke={COLORS.phosphor}
+                  strokeWidth={3}
+                />
+                <Rect x={0} y={0} width={14} height={104} fill={COLORS.phosphor} />
+                <Rect x={SAFE.width - 74} y={0} width={14} height={104} fill={COLORS.phosphor} />
+                <Text
+                  x={(SAFE.width - 60) / 2}
+                  y={52}
+                  anchorX={0.5}
+                  anchorY={0.5}
+                  fontFamily={FONTS.sans}
+                  fontSize={38}
+                  fontWeight={900}
+                  color="#F4FFF8"
+                >
+                  ▼ 出典・一次資料は概要欄に
+                </Text>
+              </Group>
+
+              {/* Subtle loop indicator */}
+              <Text
+                x={SAFE.width / 2}
+                y={992}
+                anchorX={0.5}
+                anchorY={0.5}
+                fontFamily={FONTS.latin}
+                fontSize={19}
+                fontWeight={700}
+                color={COLORS.phosphorMuted}
+              >
+                LOOPING BACK TO $ ping example.com ...
               </Text>
             </Group>
           </Group>

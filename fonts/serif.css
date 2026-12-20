@@ -1,0 +1,18 @@
+/* Editorial Latin Serif for technical documents (RFC 792 prose, RFC 1208, Mike Muuss essay, Jargon File). */
+@font-face {
+  font-family: 'IBM Plex Serif';
+  src: url('IBMPlexSerif-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'IBM Plex Serif';
+  src: url('IBMPlexSerif-Bold.ttf') format('truetype');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'IBM Plex Serif Italic';
+  src: url('IBMPlexSerif-Italic.ttf') format('truetype');
+  font-weight: 400;
+}

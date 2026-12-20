@@ -60,7 +60,7 @@ export const SCENE_META: Record<SceneId, SceneMeta> = {
   s7: {
     id: 's7',
     title: '締め：本当にソナーになった ping',
-    credit: 'Mike Muuss, The Story of the PING Program',
+    credit: 'Mike Muuss, The Story of the PING Program（背景はイメージ）',
   },
 };
 

@@ -30,7 +30,7 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const docScrollY = interpolate(scrollP, [0, 1], [0, -72]);
+  const docScrollY = interpolate(scrollP, [0, 1], [0, -24]);
 
   const exP = interpolate(frame, [exLocal, exLocal + 16], [0, 1], {
     easing: Easings.easeOutExpo,

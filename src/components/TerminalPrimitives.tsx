@@ -77,6 +77,28 @@ export function DeskBackdrop({ dimOpacity = 0.28 }: { dimOpacity?: number }) {
 }
 
 /**
+ * Full-bleed 1983 engineering drafting table with yellow coax cable coil & compass at edges.
+ */
+export function DraftingBackdrop({ dimOpacity = 0.28 }: { dimOpacity?: number }) {
+  return (
+    <Static deps={[dimOpacity]}>
+      <Group>
+        <Image
+          src="./assets/drafting-1983.jpg"
+          x={0}
+          y={0}
+          width={WIDTH}
+          height={HEIGHT}
+          fit="cover"
+          vignette={{ amount: 0.32, radius: 0.62, softness: 0.55 }}
+        />
+        <Rect width={WIDTH} height={HEIGHT} fill="#050C0A" opacity={dimOpacity} />
+      </Group>
+    </Static>
+  );
+}
+
+/**
  * Full-bleed 1983 green phosphor CRT backdrop with subtle scanlines, phosphor grid, and vignette.
  */
 export function CrtBackdrop({ scanlineOpacity = 0.22 }: { scanlineOpacity?: number }) {

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "c-95f8641684",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s7",
+    "from": 179
+  },
+  "lastSeen": {
+    "frame": 3904,
+    "chapterName": "締め：本当にソナーになった ping"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:59:44Z",
+  "body": "ここも背景気になるね",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T19:03:59Z"
+  },
+  "replies": [
+    {
+      "id": "r-1a4cf86db3",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T19:03:59Z",
+      "body": "1983 年ネットワーク研究室の製図台（黄色の同軸イーサネットケーブル束・コンパス付き）を真上から見た背景画像 assets/drafting-1983.jpg を生成し、S7 の平面図および締め端末の背面に配置しました（クレジット「背景はイメージ」と ATTRIBUTIONS.md 追記済み）。"
+    }
+  ]
+}

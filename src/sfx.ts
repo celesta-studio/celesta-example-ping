@@ -200,6 +200,11 @@ export function buildSfxScore(voice: VoiceBundle, cues: CueFrames) {
     s.fx('thud', { frame: cues.s7FaultFrame, vel: 0.72, pitch: -2 });
     s.fx('chime', { frame: cues.s7PayoffFrame, vel: 0.65 });
 
+    // Finale flourish: resonant harmonic sonar chord as "名前が先、使い方があと。" hits!
+    s.fx('revswell', { frame: cues.s7OutroTerminalFrame + 4, dur: 0.45, vel: 0.55 });
+    s.chord('blip', ['A5', 'E6', 'A6'], { frame: cues.s7OutroTerminalFrame + 6, dur: 1.5, vel: 0.72 });
+    s.fx('sparkle', { frame: cues.s7OutroTerminalFrame + 16, dur: 0.85, vel: 0.42 });
+
     // Loop outro typing `$ ping example.com`
     const outroTicks = typewriterFrames(S7_LOOP_COMMAND, {
       from: cues.s7OutroTerminalFrame + 10,

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "c-bc3049ff94",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s6",
+    "from": 179,
+    "point": {
+      "x": 0.372,
+      "y": 0.51
+    }
+  },
+  "lastSeen": {
+    "frame": 3333,
+    "chapterName": "Q. 動詞にもなった？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T18:59:16Z",
+  "body": "font family \"IBM Plex Serif\" (weight 400) is not installed or loaded; text layer \"root.6.0.1.0.0.3.0.0\" uses a fallback font",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T19:03:59Z"
+  },
+  "replies": [
+    {
+      "id": "r-603ecd7b96",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T19:03:59Z",
+      "body": "IBM Plex Serif（400/700/Italic）を独立したスタイルシート fonts/serif.css に切り出して film.tsx の <Assets> に追加しました（既存 fonts.css のホットリロードキャッシュを回避）。フレーム 3333 の書き出しで警告ゼロを確認済みです。"
+    }
+  ]
+}

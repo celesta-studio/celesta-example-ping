@@ -162,6 +162,7 @@ export default function Film() {
       <Assets>
         <Font src="./fonts/inter.css" />
         <Font src="./fonts/fonts.css" />
+        <Font src="./fonts/serif.css" />
       </Assets>
 
       {/* 7 Scenes timed directly from VOICEVOX narration */}
