@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "c-8ebc81715a",
+  "entry": "film.tsx",
+  "anchor": {
+    "chapter": "s1",
+    "from": 120
+  },
+  "lastSeen": {
+    "frame": 120,
+    "chapterName": "掴み：ping は略語？"
+  },
+  "author": "MOCHIZUKI Kanon",
+  "createdAt": "2026-12-20T19:05:22Z",
+  "body": "出典食もうちょっと目立たせたい",
+  "resolved": {
+    "by": "Antigravity",
+    "at": "2026-12-20T19:06:52Z"
+  },
+  "replies": [
+    {
+      "id": "r-b468d0a80b",
+      "author": "Antigravity",
+      "createdAt": "2026-12-20T19:06:52Z",
+      "body": "CreditHud に左側の「出典」アクセントタブ（暗背景ではアンバー黄・S3 連続用紙ではスタンプ赤）、枠線、ドロップシャドウ、文字サイズ拡大（22px Bold）とシーン切替時のポップ演出を追加し、視認性を大きく高めました。"
+    }
+  ]
+}

@@ -369,35 +369,96 @@ export function SubtitleHud({ voice }: { voice: VoiceBundle }) {
 }
 
 /**
- * Compact auto-sized primary source credit strip centered cleanly at the bottom safe edge.
+ * Authoritative primary source credit badge centered cleanly at the bottom safe edge.
+ * Features a distinct left "出典" accent tab and crisp bordered frame so sources read
+ * clearly over dark CRT, 1983 lab desk, and light fanfold paper alike.
  */
 export function CreditHud({ voice }: { voice: VoiceBundle }) {
   const frame = useCurrentFrame();
-  const { id } = activeSceneAt(voice, frame);
+  const { id, localFrame } = activeSceneAt(voice, frame);
   const meta = SCENE_META[id];
   if (!meta.credit) return null;
 
-  const text = `SOURCE: ${meta.credit}`;
-  const style = { fontFamily: FONTS.mono, fontSize: 20, fontWeight: 600 } as const;
-  const textW = useTextMetrics(text, style).width;
-  const boxW = Math.min(SAFE.width, Math.ceil(textW) + 42);
+  const isPaperScene = id === 's3';
+  const enter = interpolate(localFrame, [0, 10], [0, 1], {
+    easing: Easings.easeOutCubic,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  const tagLabel = '出典';
+  const bodyText = meta.credit;
+  const tagW = 68;
+  const barH = 44;
+  const bodyStyle = {
+    fontFamily: FONTS.mono,
+    fontSize: 22,
+    fontWeight: 700,
+  } as const;
+  const bodyTextW = useTextMetrics(bodyText, bodyStyle).width;
+  const bodyW = Math.min(SAFE.width - tagW, Math.ceil(bodyTextW) + 34);
+  const totalW = tagW + bodyW;
+
+  const accentBg = isPaperScene ? COLORS.stampRed : COLORS.terminalAmber;
+  const accentFg = isPaperScene ? '#FFFDF8' : '#09100C';
+  const borderColor = isPaperScene ? COLORS.stampRed : COLORS.phosphor;
 
   return (
-    <Group x={SAFE.cx} y={1618}>
+    <Group
+      x={SAFE.cx}
+      y={1622 + (1 - enter) * 10}
+      scale={0.96 + 0.04 * enter}
+    >
+      {/* Crisp hard drop shadow */}
       <Rect
-        anchorX={0.5}
-        anchorY={0.5}
-        width={boxW}
-        height={38}
-        fill="#08120CE8"
+        x={-totalW / 2 + 5}
+        y={-barH / 2 + 6}
+        width={totalW}
+        height={barH}
+        fill="#020704A0"
+      />
+
+      {/* Left "出典" accent tag */}
+      <Rect
+        x={-totalW / 2}
+        y={-barH / 2}
+        width={tagW}
+        height={barH}
+        fill={accentBg}
       />
       <Text
+        x={-totalW / 2 + tagW / 2}
+        y={0}
         anchorX={0.5}
         anchorY={0.5}
-        style={style}
-        color="#D8F5E2"
+        fontFamily={FONTS.sans}
+        fontSize={21}
+        fontWeight={900}
+        color={accentFg}
       >
-        {text}
+        {tagLabel}
+      </Text>
+
+      {/* Main bordered source bar */}
+      <Rect
+        x={-totalW / 2 + tagW}
+        y={-barH / 2}
+        width={bodyW}
+        height={barH}
+        fill={isPaperScene ? '#141915F8' : '#0A1911F5'}
+        stroke={borderColor}
+        strokeWidth={2}
+      />
+      <Text
+        x={-totalW / 2 + tagW + bodyW / 2}
+        y={0}
+        anchorX={0.5}
+        anchorY={0.5}
+        maxWidth={bodyW - 20}
+        style={bodyStyle}
+        color="#F4FFF8"
+      >
+        {bodyText}
       </Text>
     </Group>
   );
