@@ -20,6 +20,10 @@ const PING_LINES = [
   '64 bytes from 93.184.216.34: icmp_seq=1 ttl=56 time=11.9 ms',
   '64 bytes from 93.184.216.34: icmp_seq=2 ttl=56 time=12.7 ms',
   '64 bytes from 93.184.216.34: icmp_seq=3 ttl=56 time=12.1 ms',
+  '64 bytes from 93.184.216.34: icmp_seq=4 ttl=56 time=11.6 ms',
+  '64 bytes from 93.184.216.34: icmp_seq=5 ttl=56 time=12.8 ms',
+  '64 bytes from 93.184.216.34: icmp_seq=6 ttl=56 time=12.0 ms',
+  '64 bytes from 93.184.216.34: icmp_seq=7 ttl=56 time=11.8 ms',
 ];
 
 export function Scene1Hook({ cues }: { cues: CueFrames }) {
@@ -61,10 +65,20 @@ export function Scene1Hook({ cues }: { cues: CueFrames }) {
   const typedCmd = S1_COMMAND.slice(0, typedCount);
   const cursorOn = Math.floor(frame / 10) % 2 === 0;
 
-  const visibleLines = Math.min(
-    PING_LINES.length,
-    Math.max(1, Math.floor((frame + 8) / 22) + 1),
-  );
+  // Continuously stream new ICMP reply lines (rolling 5-line window so terminal stays alive!)
+  const totalShown = Math.min(PING_LINES.length, Math.max(1, Math.floor((frame + 10) / 18) + 1));
+  const windowLines = totalShown <= 5 ? PING_LINES.slice(0, totalShown) : [PING_LINES[0], ...PING_LINES.slice(totalShown - 4, totalShown)];
+
+  // Subtle live signal meter bars in top terminal bar
+  const activityBars = [0, 1, 2, 3, 4].map((b) => 6 + Math.abs(Math.sin(frame * 0.22 + b * 1.1)) * 16);
+
+  // Subtle breathing hover on myth typo before strikeout, then slight recoil tilt after strikeout
+  const mythFloatY = Math.sin(frame * 0.08) * 3.5;
+  const mythRecoilRot = interpolate(frame, [strikeLocal, strikeLocal + 14], [0, -1.2], {
+    easing: Easings.easeOutBack,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   // Red strikeout animation across "Packet INternet Groper" (0.4s = 12f, easeInOutExpo)
   const strikeP = interpolate(frame, [strikeLocal, strikeLocal + 12], [0, 1], {
@@ -145,6 +159,20 @@ export function Scene1Hook({ cues }: { cues: CueFrames }) {
           1983.12
         </Text>
 
+        {/* Live terminal activity equalizer ticks */}
+        <Group x={SAFE.right - 156} y={SAFE.top + 33}>
+          {activityBars.map((h, i) => (
+            <Rect
+              key={`act_${i}`}
+              x={i * 10}
+              y={-h / 2}
+              width={6}
+              height={h}
+              fill={COLORS.phosphor}
+            />
+          ))}
+        </Group>
+
         {/* Zero-jitter typed command line with independent block cursor */}
         <TerminalCursorLine
           x={SAFE.left + 30}
@@ -156,21 +184,28 @@ export function Scene1Hook({ cues }: { cues: CueFrames }) {
           cursorVisible={cursorOn}
         />
 
-        {/* Live ICMP echo reply stream */}
-        {PING_LINES.slice(0, visibleLines).map((line, i) => (
-          <Text
-            key={line}
-            x={SAFE.left + 30}
-            y={SAFE.top + 146 + i * 34}
-            maxWidth={SAFE.width - 60}
-            fontFamily={FONTS.latin}
-            fontSize={21}
-            fontWeight={600}
-            color={i === 0 ? COLORS.phosphorMuted : COLORS.phosphor}
-          >
-            {line}
-          </Text>
-        ))}
+        {/* Rolling live ICMP echo reply stream */}
+        {windowLines.map((line, i) => {
+          const isNewest = i === windowLines.length - 1 && i > 0;
+          return (
+            <Group key={line} y={SAFE.top + 146 + i * 34}>
+              {isNewest && (
+                <Rect x={SAFE.left + 22} y={-2} width={SAFE.width - 44} height={30} fill="#10291A" />
+              )}
+              <Text
+                x={SAFE.left + 30}
+                y={0}
+                maxWidth={SAFE.width - 60}
+                fontFamily={FONTS.latin}
+                fontSize={21}
+                fontWeight={isNewest ? 700 : 600}
+                color={i === 0 ? COLORS.phosphorMuted : isNewest ? COLORS.phosphorBright : COLORS.phosphor}
+              >
+                {line}
+              </Text>
+            </Group>
+          );
+        })}
 
         {/* Divider line */}
         <Line
@@ -181,10 +216,11 @@ export function Scene1Hook({ cues }: { cues: CueFrames }) {
           stroke={COLORS.crtBorder}
           strokeWidth={2}
           dash={[8, 6]}
+          dashOffset={-frame * 0.8}
         />
 
         {/* Oversized Myth Typography: PING = Packet INternet Groper */}
-        <Group x={SAFE.left + 32} y={SAFE.top + 382}>
+        <Group x={SAFE.left + 32} y={SAFE.top + 382 + mythFloatY} rotation={mythRecoilRot}>
           <Text
             x={0}
             y={0}

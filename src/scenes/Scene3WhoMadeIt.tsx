@@ -127,8 +127,22 @@ export function Scene3WhoMadeIt({ cues }: { cues: CueFrames }) {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  // Live Fuzzball echo pulse inside panel during Beat 2
-  const fuzzPulse = ((frame * 2.2) % 100) / 100;
+  // Animated rule draw under Mike Muuss header
+  const headerRuleP = interpolate(frame, [4, 24], [0, 1], {
+    easing: Easings.easeOutExpo,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  // Live Fuzzball echo pulse & shifting millisecond readout during Beat 2
+  const fuzzPulse = ((frame * 2.4) % 100) / 100;
+  const fuzzRtt = (17.2 + Math.sin(Math.floor(frame / 18) * 1.9) * 3.1).toFixed(1);
+  const julSlideY = interpolate(julP, [0, 1], [36, 0]);
+  const julStickyPop = interpolate(frame, [stampJulLocal + 10, stampJulLocal + 24], [0, 1], {
+    easing: Easings.easeOutBack,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   // Beat 3: Code panel enters cleanly after Mills panel, then types character-by-character!
   const codeEnterP = interpolate(frame, [codeRevealStart, codeRevealStart + 14], [0, 1], {
@@ -238,7 +252,14 @@ export function Scene3WhoMadeIt({ cues }: { cues: CueFrames }) {
           >
             マイク・ミュース
           </Text>
-          <Line x1={0} y1={108} x2={SAFE.width - 16} y2={108} stroke={COLORS.ink} strokeWidth={3} />
+          <Line
+            x1={0}
+            y1={108}
+            x2={(SAFE.width - 16) * headerRuleP}
+            y2={108}
+            stroke={COLORS.ink}
+            strokeWidth={3}
+          />
         </Group>
 
         {/* Date Stamp 1983.12 */}
@@ -255,7 +276,7 @@ export function Scene3WhoMadeIt({ cues }: { cues: CueFrames }) {
         )}
 
         {/* BEAT 2: 1983.07 Dave Mills & Fuzzball Panel */}
-        <Group x={SAFE.left + 8} y={SAFE.top + 236} opacity={julP}>
+        <Group x={SAFE.left + 8} y={SAFE.top + 236 + julSlideY} opacity={julP}>
           <Rect
             x={0}
             y={0}
@@ -317,17 +338,30 @@ export function Scene3WhoMadeIt({ cues }: { cues: CueFrames }) {
               fontWeight={700}
               color={COLORS.ink}
             >
-              ECHO RTT
+              {`RTT ${fuzzRtt}ms`}
             </Text>
-            {/* Moving echo dot */}
-            <Line x1={236} y1={52} x2={346} y2={52} stroke={COLORS.kernelBlue} strokeWidth={2.5} dash={[6, 5]} />
+            {/* Moving round-trip echo dot */}
+            <Line
+              x1={236}
+              y1={52}
+              x2={354}
+              y2={52}
+              stroke={COLORS.kernelBlue}
+              strokeWidth={2.5}
+              dash={[6, 5]}
+              dashOffset={-frame * 1.2}
+            />
             <Circle
-              x={244 + fuzzPulse * 94}
+              x={
+                fuzzPulse < 0.5
+                  ? 244 + fuzzPulse * 2 * 102
+                  : 346 - (fuzzPulse - 0.5) * 2 * 102
+              }
               y={52}
               anchorX={0.5}
               anchorY={0.5}
               radius={7}
-              fill={COLORS.stampRed}
+              fill={fuzzPulse < 0.5 ? COLORS.stampRed : COLORS.kernelBlue}
             />
           </Group>
 
@@ -337,7 +371,8 @@ export function Scene3WhoMadeIt({ cues }: { cues: CueFrames }) {
             width={376}
             title="TRIGGER"
             body="1983年7月　ミルズの話"
-            rotation={1.8}
+            rotation={interpolate(julStickyPop, [0, 1], [-4, 1.8])}
+            scale={interpolate(julStickyPop, [0, 1], [0.85, 1])}
           />
 
           <Text
@@ -367,6 +402,26 @@ export function Scene3WhoMadeIt({ cues }: { cues: CueFrames }) {
             >
               LISTING // 4.2a BSD UNIX (LIVE INPUT DEMO)
             </Text>
+
+            {/* Active dot-matrix printhead guide rail tracking the currently typed line */}
+            {activeLineIdx >= 0 && (
+              <Group y={activeLineIdx * 34}>
+                <Rect
+                  x={-8}
+                  y={-2}
+                  width={SAFE.width}
+                  height={32}
+                  fill="#B5261B16"
+                />
+                <Rect
+                  x={-8}
+                  y={-2}
+                  width={6}
+                  height={32}
+                  fill={COLORS.stampRed}
+                />
+              </Group>
+            )}
 
             {PSEUDO_C_LINES.map((item, idx) => {
               const text = visibleSlices[idx];

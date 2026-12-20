@@ -116,7 +116,18 @@ export function Scene4SonarOrigin({ cues }: { cues: CueFrames }) {
     { fps: FPS },
   );
 
-  const captionText = '名前の由来は、ソナーの音';
+  // Continuous post-match-cut live echo log lines + oscilloscope bars so S4 stays kinetic to the end
+  const liveEchoRows = [
+    '64 bytes from target: icmp_seq=1  time=12.4 ms',
+    '64 bytes from target: icmp_seq=2  time=12.1 ms',
+    '64 bytes from target: icmp_seq=3  time=12.6 ms',
+  ];
+  const visibleEchoRows =
+    frame < matchCutLocal ? 0 : Math.min(3, 1 + Math.floor((frame - matchCutLocal) / 48));
+  const sonarWaveBars = Array.from({ length: 14 }, (_, i) => {
+    const wave = Math.abs(Math.sin(frame * 0.16 + i * 0.65));
+    return 8 + Math.round(wave * 26);
+  });
 
   return (
     <Group>
@@ -241,17 +252,31 @@ export function Scene4SonarOrigin({ cues }: { cues: CueFrames }) {
             />
           )}
 
-          {/* Second ambient sonar ripple */}
+          {/* Second ambient sonar ripple (repeating smoothly every 54 frames after secondPingLocal) */}
+          {frame >= secondPingLocal && (
+            <Circle
+              x={cx}
+              y={cy}
+              anchorX={0.5}
+              anchorY={0.5}
+              radius={Math.max(4, (((frame - secondPingLocal) % 54) / 54) * maxR)}
+              stroke={COLORS.sonarSweep}
+              strokeWidth={3}
+              opacity={1 - ((frame - secondPingLocal) % 54) / 54}
+            />
+          )}
+
+          {/* Keep secondPulseP referenced cleanly for first-pulse boost */}
           {frame >= secondPingLocal && secondPulseP < 1 && (
             <Circle
               x={cx}
               y={cy}
               anchorX={0.5}
               anchorY={0.5}
-              radius={Math.max(4, secondPulseP * maxR)}
-              stroke={COLORS.sonarSweep}
-              strokeWidth={3}
-              opacity={1 - secondPulseP}
+              radius={Math.max(4, secondPulseP * maxR * 0.72)}
+              stroke={COLORS.sonarBlip}
+              strokeWidth={2}
+              opacity={(1 - secondPulseP) * 0.6}
             />
           )}
 
@@ -266,26 +291,26 @@ export function Scene4SonarOrigin({ cues }: { cues: CueFrames }) {
               fontWeight={700}
               color={COLORS.phosphorMuted}
             >
-              ACTIVE SONAR // ECHOLOCATION
+              {`ACTIVE SONAR // BEARING ${String(Math.round(sweepAngle)).padStart(3, '0')}°`}
             </Text>
           )}
         </Group>
 
-        {/* HERO MATCH CUT: Center convergence snaps directly into terminal `time=` line! */}
+        {/* HERO MATCH CUT: Center convergence snaps directly into terminal `time=` line + live waveform! */}
         {matchP > 0 && (
-          <Group x={SAFE.left} y={cy - 120} opacity={matchP}>
+          <Group x={SAFE.left} y={cy - 134} opacity={matchP}>
             <Rect
               x={SAFE.width / 2 - (SAFE.width * matchP) / 2}
               y={0}
               width={Math.max(20, SAFE.width * matchP)}
-              height={238}
+              height={268}
               fill="#07160DF5"
               stroke={COLORS.phosphor}
               strokeWidth={4}
             />
             <Text
               x={28}
-              y={32}
+              y={26}
               fontFamily={FONTS.latin}
               fontSize={20}
               fontWeight={700}
@@ -293,21 +318,38 @@ export function Scene4SonarOrigin({ cues }: { cues: CueFrames }) {
             >
               ECHO RETURNED → TERMINAL OUTPUT
             </Text>
+            {/* Live acoustic sonar waveform bars */}
+            <Group x={SAFE.width - 210} y={36}>
+              {sonarWaveBars.map((h, i) => (
+                <Rect
+                  key={`sw_${i}`}
+                  x={i * 12}
+                  y={-h / 2}
+                  width={7}
+                  height={h}
+                  fill={COLORS.sonarSweep}
+                />
+              ))}
+            </Group>
+            {liveEchoRows.slice(0, visibleEchoRows).map((row, idx) => {
+              const isLatest = idx === visibleEchoRows - 1;
+              return (
+                <Text
+                  key={row}
+                  x={28}
+                  y={68 + idx * 38}
+                  fontFamily={FONTS.latin}
+                  fontSize={24}
+                  fontWeight={isLatest ? 700 : 600}
+                  color={isLatest ? COLORS.terminalAmber : COLORS.phosphorBright}
+                >
+                  {row}
+                </Text>
+              );
+            })}
             <Text
               x={28}
-              y={78}
-              fontFamily={FONTS.latin}
-              fontSize={27}
-              fontWeight={700}
-              color={COLORS.phosphorBright}
-              style={{ lineHeight: 42 }}
-            >
-              {'64 bytes from target: icmp_seq=1\n'}
-              <Span color={COLORS.terminalAmber}>time=12.4 ms</Span>
-            </Text>
-            <Text
-              x={28}
-              y={180}
+              y={204}
               fontFamily={FONTS.sans}
               fontSize={26}
               fontWeight={800}
@@ -330,7 +372,7 @@ export function Scene4SonarOrigin({ cues }: { cues: CueFrames }) {
             strokeWidth={3}
           />
           <Text
-            x={opticalCenterX(captionText, SAFE.width / 2, 58)}
+            x={opticalCenterX('名前の由来は、ソナーの音', SAFE.width / 2, 58)}
             y={73}
             anchorX={0.5}
             anchorY={0.5}
@@ -341,7 +383,7 @@ export function Scene4SonarOrigin({ cues }: { cues: CueFrames }) {
             color="#ECFFF4"
             style={{ align: 'center', lineBreak: 'phrase' }}
           >
-            {captionText}
+            名前の由来は、ソナーの音
           </Text>
         </Group>
       </Camera>

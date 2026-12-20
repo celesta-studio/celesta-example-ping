@@ -54,7 +54,9 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
     extrapolateRight: 'clamp',
   });
 
-  const driftY = Math.sin(frame * 0.04) * 4;
+  const driftY = Math.sin(frame * 0.055) * 7;
+  const driftRotL = Math.sin(frame * 0.04) * 0.6;
+  const driftRotR = Math.cos(frame * 0.045) * 0.6;
 
   const cardW = 468;
   const cardH = 482;
@@ -145,7 +147,7 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
         <Group
           x={leftX}
           y={leftY}
-          rotation={interpolate(convP, [0, 1], [-1.2, -2.4])}
+          rotation={interpolate(convP, [0, 1], [-1.2, -2.4]) + driftRotL}
           opacity={enterL}
         >
           <Rect x={8} y={10} width={cardW} height={cardH} fill="#00000080" />
@@ -188,15 +190,26 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
             ping:
           </Text>
 
-          {/* Line 1: Packet internet */}
+          {/* Line 1: Packet internet + animated yellow highlighter nib */}
           {hlP > 0 && (
-            <Rect
-              x={18}
-              y={186 + hlTopOffset}
-              width={Math.max(4, hl1W * Math.min(1, hlP / 0.65))}
-              height={hlH}
-              fill={COLORS.highlighter}
-            />
+            <Group>
+              <Rect
+                x={18}
+                y={186 + hlTopOffset}
+                width={Math.max(4, hl1W * Math.min(1, hlP / 0.65))}
+                height={hlH}
+                fill={COLORS.highlighter}
+              />
+              {hlP < 0.65 && (
+                <Rect
+                  x={18 + hl1W * (hlP / 0.65) - 3}
+                  y={186 + hlTopOffset - 4}
+                  width={8}
+                  height={hlH + 8}
+                  fill="#CA8A04"
+                />
+              )}
+            </Group>
           )}
           <Text
             x={24}
@@ -260,7 +273,7 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
         <Group
           x={rightX}
           y={rightY}
-          rotation={interpolate(convP, [0, 1], [1.2, 2.2])}
+          rotation={interpolate(convP, [0, 1], [1.2, 2.2]) + driftRotR}
           opacity={enterR}
         >
           <Rect x={8} y={10} width={cardW} height={cardH} fill="#00000080" />
@@ -328,14 +341,25 @@ export function Scene5AcronymTruth({ cues }: { cues: CueFrames }) {
             “perhaps we're
           </Text>
           {ulP > 0 && (
-            <Line
-              x1={24}
-              y1={296}
-              x2={24 + Math.ceil(muussLine1M.width) * Math.min(1, ulP / 0.55)}
-              y2={296}
-              stroke={COLORS.stampRed}
-              strokeWidth={6}
-            />
+            <Group>
+              <Line
+                x1={24}
+                y1={296}
+                x2={24 + Math.ceil(muussLine1M.width) * Math.min(1, ulP / 0.55)}
+                y2={296}
+                stroke={COLORS.stampRed}
+                strokeWidth={6}
+              />
+              {ulP < 0.55 && (
+                <Rect
+                  x={24 + Math.ceil(muussLine1M.width) * (ulP / 0.55) - 3}
+                  y={289}
+                  width={8}
+                  height={14}
+                  fill="#7F1D1D"
+                />
+              )}
+            </Group>
           )}
 
           <Text

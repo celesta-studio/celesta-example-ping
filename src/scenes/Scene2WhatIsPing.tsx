@@ -78,7 +78,23 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
   });
 
   const idleCycle =
-    frame > timeLocal + 22 && frame < rfcLocal ? ((frame - timeLocal) % 54) / 54 : -1;
+    frame > timeLocal + 16 && frame < rfcLocal ? ((frame - timeLocal) % 44) / 44 : -1;
+
+  // Live appending RTT samples after first arrival
+  const rttSamples = [12.4, 11.8, 12.3, 11.5, 13.1, 12.0, 11.7];
+  const liveSeqCount =
+    frame < timeLocal ? 2 : Math.min(rttSamples.length, 3 + Math.floor((frame - timeLocal) / 44));
+
+  // Green scanner bar sweeping smoothly over RFC 792 while searching for "ping"
+  const scanP = interpolate(frame, [searchLocal, zeroLocal], [0, 1], {
+    easing: Easings.easeInOutSine,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const searchShakeX =
+    frame >= zeroLocal && frame <= zeroLocal + 12
+      ? Math.sin((frame - zeroLocal) * 2.5) * (12 - (frame - zeroLocal)) * 0.9
+      : 0;
 
   const rttLineP = interpolate(frame, [timeLocal, timeLocal + 14], [0, 1], {
     easing: Easings.easeOutExpo,
@@ -313,6 +329,15 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
               >
                 STATUS: ALIVE
               </Text>
+              {/* Live pulsing heartbeat indicator LED */}
+              <Circle
+                x={206}
+                y={208}
+                anchorX={0.5}
+                anchorY={0.5}
+                radius={6 + Math.sin(frame * 0.25) * 2}
+                fill={COLORS.phosphor}
+              />
             </Group>
 
             {/* Echo Request Packet (Type 8) -> */}
@@ -415,23 +440,37 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
               </Group>
             )}
 
-            {/* Ambient continuous ping pulse */}
+            {/* Ambient continuous ping pulse with soft arrival ripple */}
             {idleCycle >= 0 && (
-              <Circle
-                x={
-                  idleCycle < 0.5
-                    ? interpolate(idleCycle * 2, [0, 1], [wireX1 + 10, wireX2 - 10])
-                    : interpolate((idleCycle - 0.5) * 2, [0, 1], [wireX2 - 10, wireX1 + 10])
-                }
-                y={idleCycle < 0.5 ? wireY - 14 : wireY + 14}
-                anchorX={0.5}
-                anchorY={0.5}
-                radius={10}
-                fill={idleCycle < 0.5 ? COLORS.phosphor : COLORS.terminalAmber}
-              />
+              <Group>
+                <Circle
+                  x={
+                    idleCycle < 0.5
+                      ? interpolate(idleCycle * 2, [0, 1], [wireX1 + 10, wireX2 - 10])
+                      : interpolate((idleCycle - 0.5) * 2, [0, 1], [wireX2 - 10, wireX1 + 10])
+                  }
+                  y={idleCycle < 0.5 ? wireY - 14 : wireY + 14}
+                  anchorX={0.5}
+                  anchorY={0.5}
+                  radius={11}
+                  fill={idleCycle < 0.5 ? COLORS.phosphor : COLORS.terminalAmber}
+                  glow={{ color: idleCycle < 0.5 ? COLORS.phosphor : COLORS.terminalAmber, blur: 12 }}
+                />
+                {/* Expanding receive ring at Host B / Host A on packet turn-around */}
+                <Circle
+                  x={idleCycle < 0.5 ? wireX1 + 8 : wireX2 - 8}
+                  y={wireY}
+                  anchorX={0.5}
+                  anchorY={0.5}
+                  radius={10 + (idleCycle % 0.5) * 60}
+                  stroke={idleCycle < 0.5 ? COLORS.phosphor : COLORS.terminalAmber}
+                  strokeWidth={2}
+                  opacity={1 - (idleCycle % 0.5) * 2}
+                />
+              </Group>
             )}
 
-            {/* Terminal Response Output Box below schematic */}
+            {/* Terminal Response Output Box below schematic with live rolling RTT bar chart */}
             <Group x={SAFE.left + 4} y={SAFE.top + 618} opacity={pullOut}>
               <Rect
                 width={SAFE.width - 8}
@@ -450,6 +489,22 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
               >
                 TERMINAL OUTPUT — RTT MONITOR
               </Text>
+              {/* Live mini RTT sparkline bars on top right */}
+              <Group x={SAFE.width - 210} y={20}>
+                {rttSamples.slice(0, liveSeqCount).map((ms, idx) => {
+                  const barH = Math.round(((ms - 9) / 5) * 32);
+                  return (
+                    <Rect
+                      key={`bar_${idx}`}
+                      x={idx * 24}
+                      y={34 - barH}
+                      width={16}
+                      height={barH}
+                      fill={idx === liveSeqCount - 1 ? COLORS.terminalAmber : COLORS.phosphor}
+                    />
+                  );
+                })}
+              </Group>
               <Line
                 x1={24}
                 y1={64}
@@ -466,7 +521,7 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
                 fontWeight={600}
                 color={COLORS.phosphor}
               >
-                64 bytes from example.com: seq=1 time=12.4 ms
+                {`64 bytes from example.com: seq=${Math.max(1, liveSeqCount - 2)} time=${rttSamples[Math.max(0, liveSeqCount - 3)].toFixed(1)} ms`}
               </Text>
               <Text
                 x={24}
@@ -476,7 +531,7 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
                 fontWeight={600}
                 color={COLORS.phosphor}
               >
-                64 bytes from example.com: seq=2 time=11.8 ms
+                {`64 bytes from example.com: seq=${Math.max(2, liveSeqCount - 1)} time=${rttSamples[Math.max(1, liveSeqCount - 2)].toFixed(1)} ms`}
               </Text>
 
               {rttLineP > 0 && (
@@ -490,8 +545,8 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
                     fontWeight={700}
                     color={COLORS.phosphorBright}
                   >
-                    {'64 bytes from example.com: seq=3 '}
-                    <Span color={COLORS.terminalAmber}>time=12.3 ms</Span>
+                    {`64 bytes from example.com: seq=${liveSeqCount} `}
+                    <Span color={COLORS.terminalAmber}>{`time=${rttSamples[liveSeqCount - 1].toFixed(1)} ms`}</Span>
                   </Text>
                   <Text
                     x={24}
@@ -516,7 +571,8 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
             y={SAFE.top + 96 + interpolate(rfcEnter, [0, 1], [680, 0])}
             opacity={rfcEnter}
           >
-            {/* Search bar */}
+            {/* Search bar with recoil shake on 0 hits */}
+            <Group x={searchShakeX}>
             <Rect
               x={0}
               y={0}
@@ -588,6 +644,7 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
                 </Text>
               </Group>
             )}
+            </Group>
 
             {/* RFC 792 Technical Document Sheet (Serif prose + Monospace ASCII packet diagram) */}
             <Group y={104}>
@@ -642,6 +699,19 @@ export function Scene2WhatIsPing({ cues }: { cues: CueFrames }) {
                     );
                   })}
                 </Group>
+
+                {/* Smooth search scanner beam sweeping through RFC 792 */}
+                {frame >= searchLocal && frame < zeroLocal + 6 && (
+                  <Rect
+                    x={0}
+                    y={scanP * 760}
+                    width={SAFE.width}
+                    height={46}
+                    fill="#3DF59A26"
+                    stroke={COLORS.phosphor}
+                    strokeWidth={2}
+                  />
+                )}
 
                 {zeroP > 0 && (
                   <Group x={SAFE.width / 2} y={530} opacity={zeroP} rotation={-5}>

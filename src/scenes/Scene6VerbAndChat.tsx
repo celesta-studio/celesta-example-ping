@@ -44,6 +44,17 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
     extrapolateRight: 'clamp',
   });
 
+  // Live chat choreography: typing indicator (...) -> message 1 spring pop -> reply bubble pop!
+  const msg1Pop = interpolate(frame, [chatLocal + 14, chatLocal + 26], [0, 1], {
+    easing: Easings.easeOutBack,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const replyPop = interpolate(frame, [chatLocal + 42, chatLocal + 54], [0, 1], {
+    easing: Easings.easeOutBack,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
   const jargonUlP = interpolate(frame, [jargonLocal, jargonLocal + 16], [0, 1], {
     easing: Easings.easeInOutExpo,
     extrapolateLeft: 'clamp',
@@ -220,7 +231,7 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
               x={0}
               y={0}
               width={SAFE.width}
-              height={296}
+              height={314}
               fill="#0D1912F5"
               stroke={COLORS.crtBorder}
               strokeWidth={3}
@@ -238,11 +249,11 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
               #ops-chat // MESSAGE (ILLUSTRATIVE UI)
             </Text>
 
-            <Group x={30} y={78}>
-              <Rect x={0} y={0} width={56} height={56} fill={COLORS.phosphor} />
+            <Group x={30} y={66}>
+              <Rect x={0} y={0} width={54} height={54} fill={COLORS.phosphor} />
               <Text
-                x={28}
-                y={28}
+                x={27}
+                y={27}
                 anchorX={0.5}
                 anchorY={0.5}
                 fontFamily={FONTS.latin}
@@ -253,42 +264,102 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
                 A
               </Text>
 
-              <Rect
-                x={76}
-                y={0}
-                width={610}
-                height={112}
-                fill="#173021"
-                stroke={COLORS.phosphor}
-                strokeWidth={2}
-              />
-              <Text
-                x={100}
-                y={18}
-                fontFamily={FONTS.latin}
-                fontSize={18}
-                fontWeight={700}
-                color={COLORS.phosphorMuted}
-              >
-                dev-member  14:02
-              </Text>
-              <Text
-                x={100}
-                y={52}
-                fontFamily={FONTS.sans}
-                fontSize={38}
-                fontWeight={800}
-                color="#F4FFF8"
-              >
-                あとで <Span color={COLORS.terminalAmber}>ping</Span> するね
-              </Text>
+              {/* Animated typing indicator before message lands */}
+              {msg1Pop <= 0.05 ? (
+                <Group x={74} y={12}>
+                  <Rect width={132} height={48} fill="#173021" stroke={COLORS.crtBorder} strokeWidth={2} />
+                  {[0, 1, 2].map((d) => (
+                    <Rect
+                      key={`dot_${d}`}
+                      x={28 + d * 32}
+                      y={20 + Math.sin(frame * 0.45 + d * 1.1) * 6}
+                      width={12}
+                      height={12}
+                      fill={COLORS.phosphor}
+                    />
+                  ))}
+                </Group>
+              ) : (
+                <Group
+                  x={74}
+                  y={0}
+                  scale={interpolate(msg1Pop, [0, 1], [0.85, 1])}
+                >
+                  <Rect
+                    x={0}
+                    y={0}
+                    width={540}
+                    height={104}
+                    fill="#173021"
+                    stroke={COLORS.phosphor}
+                    strokeWidth={2}
+                  />
+                  <Text
+                    x={22}
+                    y={16}
+                    fontFamily={FONTS.latin}
+                    fontSize={18}
+                    fontWeight={700}
+                    color={COLORS.phosphorMuted}
+                  >
+                    dev-member  14:02
+                  </Text>
+                  <Text
+                    x={22}
+                    y={48}
+                    fontFamily={FONTS.sans}
+                    fontSize={36}
+                    fontWeight={800}
+                    color="#F4FFF8"
+                  >
+                    あとで <Span color={COLORS.terminalAmber}>ping</Span> するね
+                  </Text>
+                </Group>
+              )}
+
+              {/* Quick colleague reply popping in on the right */}
+              {replyPop > 0.05 && (
+                <Group
+                  x={430}
+                  y={114}
+                  scale={interpolate(replyPop, [0, 1], [0.85, 1])}
+                >
+                  <Rect
+                    width={420}
+                    height={74}
+                    fill="#10241A"
+                    stroke={COLORS.terminalAmber}
+                    strokeWidth={2}
+                  />
+                  <Text
+                    x={20}
+                    y={12}
+                    fontFamily={FONTS.latin}
+                    fontSize={16}
+                    fontWeight={700}
+                    color={COLORS.terminalAmber}
+                  >
+                    ops-lead  14:02
+                  </Text>
+                  <Text
+                    x={20}
+                    y={36}
+                    fontFamily={FONTS.sans}
+                    fontSize={25}
+                    fontWeight={800}
+                    color="#F4FFF8"
+                  >
+                    了解！待ってるね
+                  </Text>
+                </Group>
+              )}
             </Group>
 
             <Text
-              x={106}
-              y={226}
+              x={30}
+              y={272}
               fontFamily={FONTS.sans}
-              fontSize={24}
+              fontSize={22}
               fontWeight={700}
               color={COLORS.phosphorMuted}
             >
@@ -296,7 +367,7 @@ export function Scene6VerbAndChat({ cues }: { cues: CueFrames }) {
             </Text>
 
             {/* The Jargon File Typeset Entry (Editorial Serif dictionary layout) */}
-            <Group y={336}>
+            <Group y={348}>
               <Rect width={SAFE.width} height={416} fill="#F3EFE2" stroke="#9EA698" strokeWidth={2} />
               <Rect width={SAFE.width} height={50} fill="#18221B" />
               <Text

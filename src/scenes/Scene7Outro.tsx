@@ -86,6 +86,8 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
       ? 0
       : Math.min(S7_LOOP_COMMAND.length, Math.floor((frame - (outroTermLocal + 10)) / 3));
   const typedLoopText = S7_LOOP_COMMAND.slice(0, typedLoopChars);
+  const outroEchoReady = frame >= outroTermLocal + 10 + S7_LOOP_COMMAND.length * 3 + 6;
+  const speakerBounce = cyclePhase >= 0 ? 1 + Math.max(0, 1 - cyclePhase * 3.5) * 0.2 : 1;
 
   const floorW = SAFE.width;
   const floorH = 684;
@@ -219,7 +221,7 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
                 MAIN HALLWAY
               </Text>
 
-              {/* Ethernet Bus Cable */}
+              {/* Ethernet Bus Cable with live flowing signal dashes while active */}
               <Polyline
                 points={[
                   [80, 294],
@@ -234,6 +236,23 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
                 strokeWidth={5}
                 cap="square"
               />
+              {isBroadcasting && (
+                <Polyline
+                  points={[
+                    [80, 294],
+                    [292, 294],
+                    [292, 396],
+                    [456, 396],
+                    [456, 250],
+                    [faultX, faultY],
+                    [834, 250],
+                  ]}
+                  stroke={COLORS.phosphorBright}
+                  strokeWidth={3}
+                  dash={[16, 28]}
+                  dashOffset={-frame * 4}
+                />
+              )}
 
               {/* Connector nodes */}
               {[
@@ -254,8 +273,8 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
                 />
               ))}
 
-              {/* Central Stereo Speaker */}
-              <Group x={speakerX} y={speakerY}>
+              {/* Central Stereo Speaker pulsing cleanly on every 1 Hz ping */}
+              <Group x={speakerX} y={speakerY} scale={speakerBounce}>
                 <Rect
                   x={-34}
                   y={-34}
@@ -328,8 +347,20 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
                 </Group>
               )}
 
-              {/* Moving Admin Marker Dot with solid high-contrast label chip */}
+              {/* Moving Admin Marker Dot with cable-shake activity ring & solid label chip */}
               <Group x={adminX} y={adminY + jiggleY}>
+                {isBroadcasting && (
+                  <Circle
+                    x={0}
+                    y={0}
+                    anchorX={0.5}
+                    anchorY={0.5}
+                    radius={20 + ((frame * 2) % 24)}
+                    stroke={COLORS.terminalAmber}
+                    strokeWidth={2}
+                    opacity={1 - ((frame * 2) % 24) / 24}
+                  />
+                )}
                 <Circle
                   x={0}
                   y={0}
@@ -482,7 +513,7 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
               4.2a BSD UNIX // TTY01 — BRL NETWORK LAB
             </Text>
 
-            {/* Zero-jitter command prompt */}
+            {/* Zero-jitter command prompt + live reply line bridging straight into Frame 0 loop */}
             <TerminalCursorLine
               x={30}
               y={114}
@@ -492,6 +523,18 @@ export function Scene7Outro({ cues }: { cues: CueFrames }) {
               cursorColor={COLORS.phosphor}
               cursorVisible={Math.floor(frame / 10) % 2 === 0}
             />
+            {outroEchoReady && (
+              <Text
+                x={30}
+                y={146}
+                fontFamily={FONTS.latin}
+                fontSize={21}
+                fontWeight={600}
+                color={COLORS.phosphor}
+              >
+                PING example.com (93.184.216.34): 56 data bytes
+              </Text>
+            )}
 
             {/* Closing summary + Comment CTA */}
             <Group x={30} y={248}>
