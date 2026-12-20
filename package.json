@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "preview": "celesta-editor film.tsx",
+    "export": "celesta export --react --overwrite film.tsx output.mov",
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
